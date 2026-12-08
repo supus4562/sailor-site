@@ -1,5 +1,7 @@
 # Sailor website
 
+Live at **https://usesailor.vercel.app**.
+
 The landing page for the Sailor Discord bot. Plain HTML, CSS and a tiny bit of JavaScript: no build step, no dependencies, no trackers.
 
 ```
