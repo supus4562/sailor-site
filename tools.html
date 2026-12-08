@@ -76,8 +76,9 @@
   <li><b>account_age</b>: their Discord account is at least this many days old</li>
   <li><b>server_age</b>: they've been in your server at least this many days</li>
 </ul>
+<p><b>Changing a running giveaway:</b> <code>/giveaway edit 12</code> changes the prize, the end time (<code>ends_in: 2h</code> means 2 hours from now), the number of winners, any requirement (0 removes it, <code>remove_role: true</code> removes the role) or the booster bonus. The message updates right away. People who already entered stay in, and a new booster bonus applies to new entries.</p>
 <p><b>Booster bonus:</b> set <code>booster_bonus</code> (0 to 10) and people who boost your server get that many extra entries. With 3, a booster has 4 entries instead of 1, so they're 4 times as likely to win. Nobody can win twice.</p>
-<p>With the prefix, write the prize first, then the options: <code>;gw Nitro Classic duration: 2d winners: 2 invites: 3</code>. The giveaway's number is shown under it. Use it with <code>/giveaway end</code>, <code>/giveaway reroll</code> (new winners, for up to 30 days) and <code>/giveaway cancel</code>. People who leave the server can't win. Starting a giveaway needs <b>Manage Server</b>, and a server can run 10 at once.</p>
+<p>With the prefix, write the prize first, then the options: <code>;gw Nitro Classic duration: 2d winners: 2 invites: 3</code>. The giveaway's number is shown under it. Use it with <code>/giveaway edit</code>, <code>/giveaway end</code>, <code>/giveaway reroll</code> (new winners, for up to 30 days) and <code>/giveaway cancel</code>. People who leave the server can't win. Starting a giveaway needs <b>Manage Server</b>, and a server can run 10 at once.</p>
 <h2>Welcome messages</h2>
 <p><code>/welcome set</code> picks a channel, and Sailor posts a lavender welcome card there for every new member, with their avatar and member number. You can write your own message with placeholders:</p>
 <ul>
