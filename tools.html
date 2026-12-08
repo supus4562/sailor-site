@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools and welcome messages · Sailor docs</title>
+  <meta name="description" content="Server info, polls, reminders and welcome cards.">
+  <meta name="theme-color" content="#1e1b2e">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Sailor home"><img src="assets/img/sailor_moon.png" alt="" width="34" height="34"> Sailor</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <nav aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="commands.html">Commands</a></li>
+          <li><a href="https://discord.gg/sailor">Support</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1579249074178367490&amp;permissions=84993&amp;scope=bot%20applications.commands">Add to Discord</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap docs-layout">
+      <aside class="docs-side" aria-label="Documentation">
+        <p class="docs-label">Docs</p>
+        <ul>
+<li><a href="docs.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="your-ad.html">Your ad</a></li>
+<li><a href="customize.html">Customize</a></li>
+<li><a href="matching.html">Matching and filters</a></li>
+<li><a href="ranking.html">How ads are ranked</a></li>
+<li><a href="frequency.html">Frequency and tidy channel</a></li>
+<li><a href="stats.html">Stats, graphs and weekly updates</a></li>
+<li><a href="invites.html">Invite leaderboard</a></li>
+<li><a href="boosts.html">Bump and partner of the week</a></li>
+<li><a href="tools.html" class="on">Tools and welcome messages</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="safety.html">Rules and safety</a></li>
+<li><a href="hosting.html">Run your own Sailor</a></li>
+        </ul>
+      </aside>
+      <article class="doc">
+        <h1>Tools and welcome messages</h1>
+
+<p class="lead">Handy commands for any server. Like everything else, they work with <code>/</code> and the <code>;</code> prefix.</p>
+<h2>Server and member info</h2>
+<ul>
+  <li><code>/serverinfo</code> shows the owner, creation date, members, channels, roles, boosts and vanity link.</li>
+  <li><code>/userinfo</code> shows when someone created their account and joined, plus their roles.</li>
+  <li><code>/avatar</code> shows anyone's avatar in full size, with PNG, WEBP and GIF download links.</li>
+</ul>
+<h2>Polls</h2>
+<p><code>/poll</code> starts a real Discord poll. Write 2 to 10 answers separated by <code>|</code> or commas, and choose how long it stays open (1 to 168 hours). Turn on <i>multiple</i> to let people pick more than one answer.</p>
+<p>With the prefix, put the question and the answers in quotes: <code>;poll "Pizza or pasta?" "pizza | pasta"</code>.</p>
+<h2>Reminders</h2>
+<p><code>/remind me</code> with a time like <code>10m</code>, <code>2h</code>, <code>1d</code> or <code>1h30m</code>. Sailor reminds you <b>in the same channel</b> and pings only you. <code>/remind list</code> shows yours, and <code>/remind cancel</code> removes one. You can have up to 25 at a time, up to a year ahead.</p>
+<h2>Welcome messages</h2>
+<p><code>/welcome set</code> picks a channel, and Sailor posts a lavender welcome card there for every new member, with their avatar and member number. You can write your own message with placeholders:</p>
+<ul>
+  <li><code>{user}</code> mentions them, <code>{name}</code> is their name</li>
+  <li><code>{server}</code> is your server's name, <code>{count}</code> is the member count</li>
+</ul>
+<p>Add an optional banner or GIF link. <code>/welcome test</code> sends a sample, and <code>/welcome off</code> turns it off. You need <b>Manage Server</b> to change these.</p>
+
+        <div class="doc-nav"><a class="prev" href="boosts.html">&larr; Bump and partner of the week</a><a class="next" href="commands.html">Commands &rarr;</a></div>
+      </article>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>☾ Sailor · © <span id="year">2026</span><br>Not affiliated with Discord.</div>
+      <ul>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="https://discord.gg/sailor">Support</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
