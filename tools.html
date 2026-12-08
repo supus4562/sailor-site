@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tools and welcome messages · Sailor docs</title>
-  <meta name="description" content="Server info, polls, reminders and welcome cards.">
+  <title>Tools, giveaways and welcome · Sailor docs</title>
+  <meta name="description" content="Server info, polls, reminders, giveaways and welcome cards.">
   <meta name="theme-color" content="#1e1b2e">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -41,14 +41,14 @@
 <li><a href="stats.html">Stats, graphs and weekly updates</a></li>
 <li><a href="invites.html">Invite leaderboard</a></li>
 <li><a href="boosts.html">Bump and partner of the week</a></li>
-<li><a href="tools.html" class="on">Tools and welcome messages</a></li>
+<li><a href="tools.html" class="on">Tools, giveaways and welcome</a></li>
 <li><a href="commands.html">Commands</a></li>
 <li><a href="safety.html">Rules and safety</a></li>
 <li><a href="hosting.html">Run your own Sailor</a></li>
         </ul>
       </aside>
       <article class="doc">
-        <h1>Tools and welcome messages</h1>
+        <h1>Tools, giveaways and welcome</h1>
 
 <p class="lead">Handy commands for any server. Like everything else, they work with <code>/</code> and the <code>;</code> prefix.</p>
 <h2>Server and member info</h2>
@@ -62,6 +62,17 @@
 <p>With the prefix, put the question and the answers in quotes: <code>;poll "Pizza or pasta?" "pizza | pasta"</code>.</p>
 <h2>Reminders</h2>
 <p><code>/remind me</code> with a time like <code>10m</code>, <code>2h</code>, <code>1d</code> or <code>1h30m</code>. Sailor reminds you <b>in the same channel</b> and pings only you. <code>/remind list</code> shows yours, and <code>/remind cancel</code> removes one. You can have up to 25 at a time, up to a year ahead.</p>
+<h2>Giveaways</h2>
+<p><code>/giveaway start</code> posts a giveaway with an <b>Enter 🎉</b> button. Pick the prize, how long it runs (1 minute to 30 days), how many winners (up to 20) and the channel. Winners are picked at random when it ends, and Sailor pings them.</p>
+<p>You can add any of these requirements. Someone who doesn't meet them sees exactly what's missing, like <i>messages: 12/50</i>.</p>
+<ul>
+  <li><b>role</b>: they need a certain role</li>
+  <li><b>messages</b>: messages sent in your server <i>after the giveaway starts</i>. Only one message every 3 seconds counts, so spamming doesn't help</li>
+  <li><b>invites</b>: people they invited, the same number <code>/invites</code> shows (Sailor needs <b>Manage Server</b>)</li>
+  <li><b>account_age</b>: their Discord account is at least this many days old</li>
+  <li><b>server_age</b>: they've been in your server at least this many days</li>
+</ul>
+<p>With the prefix, write the prize first, then the options: <code>;gw Nitro Classic duration: 2d winners: 2 invites: 3</code>. The giveaway's number is shown under it. Use it with <code>/giveaway end</code>, <code>/giveaway reroll</code> (new winners, for up to 30 days) and <code>/giveaway cancel</code>. People who leave the server can't win. Starting a giveaway needs <b>Manage Server</b>, and a server can run 10 at once.</p>
 <h2>Welcome messages</h2>
 <p><code>/welcome set</code> picks a channel, and Sailor posts a lavender welcome card there for every new member, with their avatar and member number. You can write your own message with placeholders:</p>
 <ul>
