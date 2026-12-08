@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tools, giveaways and welcome · Sailor docs</title>
-  <meta name="description" content="Server info, polls, reminders, giveaways and welcome cards.">
+  <meta name="description" content="Server info, polls, reminders, activity, giveaways and welcome cards.">
   <meta name="theme-color" content="#1e1b2e">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -62,6 +62,10 @@
 <p>With the prefix, put the question and the answers in quotes: <code>;poll "Pizza or pasta?" "pizza | pasta"</code>.</p>
 <h2>Reminders</h2>
 <p><code>/remind me</code> with a time like <code>10m</code>, <code>2h</code>, <code>1d</code> or <code>1h30m</code>. Sailor reminds you <b>in the same channel</b> and pings only you. <code>/remind list</code> shows yours, and <code>/remind cancel</code> removes one. You can have up to 25 at a time, up to a year ahead.</p>
+<h2>Message activity</h2>
+<p><code>/activity</code> shows the whole server: messages today and over the last 7 or 30 days (with the change from the period before), how many members chatted, the top 10 chatters and a graph of messages per day.</p>
+<p><code>/activity @someone</code> shows one member: today, 7 and 30 days, their rank, their share of all messages, their trend, their busiest day and a graph.</p>
+<p>Sailor counts <b>how many</b> messages each member sends per day, never what they say. Counts are kept for 90 days, and counting starts when Sailor joins. A manager can run <code>/activity tracking off</code> to stop counting and delete the stored counts.</p>
 <h2>Giveaways</h2>
 <p><code>/giveaway start</code> posts a giveaway with an <b>Enter 🎉</b> button. Pick the prize, how long it runs (1 minute to 30 days), how many winners (up to 20) and the channel. Winners are picked at random when it ends, and Sailor pings them.</p>
 <p>You can add any of these requirements. Someone who doesn't meet them sees exactly what's missing, like <i>messages: 12/50</i>.</p>
@@ -72,6 +76,7 @@
   <li><b>account_age</b>: their Discord account is at least this many days old</li>
   <li><b>server_age</b>: they've been in your server at least this many days</li>
 </ul>
+<p><b>Booster bonus:</b> set <code>booster_bonus</code> (0 to 10) and people who boost your server get that many extra entries. With 3, a booster has 4 entries instead of 1, so they're 4 times as likely to win. Nobody can win twice.</p>
 <p>With the prefix, write the prize first, then the options: <code>;gw Nitro Classic duration: 2d winners: 2 invites: 3</code>. The giveaway's number is shown under it. Use it with <code>/giveaway end</code>, <code>/giveaway reroll</code> (new winners, for up to 30 days) and <code>/giveaway cancel</code>. People who leave the server can't win. Starting a giveaway needs <b>Manage Server</b>, and a server can run 10 at once.</p>
 <h2>Welcome messages</h2>
 <p><code>/welcome set</code> picks a channel, and Sailor posts a lavender welcome card there for every new member, with their avatar and member number. You can write your own message with placeholders:</p>

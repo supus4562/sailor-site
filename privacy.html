@@ -26,11 +26,14 @@
     <p>Sailor is an independent Discord bot that runs an opt-in partner network between servers. You can reach us any time in the <a href="https://discord.gg/sailor">support server</a>.</p>
 
     <h2>What Sailor stores</h2>
-    <p>Sailor stores only what the partner network needs, linked to Discord IDs:</p>
+    <p>Sailor stores only what its features need, linked to Discord IDs:</p>
     <ul>
       <li><b>Your server's listing:</b> the ad text, banner and area you write, your topics, region, time zone, language, toxicity and NSFW settings, your partner channel, the invite link Sailor creates for you, and your server's name, icon and approximate member count.</li>
       <li><b>Activity:</b> which servers your ad was shown in and when, how many ads were shown in your channel, and weekly summaries built from that.</li>
-      <li><b>Server activity numbers:</b> how many messages are sent per day in a server that joined the network, and how many members are online when Sailor checks the link. These are <b>counts only</b>: Sailor never reads, stores or logs the content of any message or who sent it.</li>
+      <li><b>Server activity numbers:</b> how many messages are sent per day in a server that joined the network, and how many members are online when Sailor checks the link. These are <b>counts only</b>: Sailor never reads, stores or logs the content of any message.</li>
+      <li><b>Member message counts (for <code>/activity</code>):</b> how many messages each member sends per day in a server, linked to their user ID. A number only, never the text. Kept for 90 days. A server manager can turn this off with <code>/activity tracking off</code>, which also deletes the stored counts.</li>
+      <li><b>Giveaways:</b> the prize, settings and requirements, who entered, how many of their messages count toward a message requirement, and who won. Deleted 30 days after a giveaway ends.</li>
+      <li><b>Reminders and welcome messages:</b> reminders you set (deleted once sent or cancelled) and the welcome channel, message and image a server chooses.</li>
       <li><b>Blocks:</b> servers you choose to block.</li>
       <li><b>Reports:</b> if you report an ad, your user ID, your server and the reason you wrote.</li>
       <li><b>Event log:</b> a short record of things that happened in the network (joins, ads written, links renewed, deliveries, failures), used by the bot owner to keep the service healthy.</li>
