@@ -2,16 +2,22 @@
 
 Live at **https://usesailor.vercel.app**.
 
-The landing page for the Sailor Discord bot. Plain HTML, CSS and a tiny bit of JavaScript: no build step, no dependencies, no trackers.
+The website for the Sailor family of Discord bots. Plain HTML, CSS and a tiny bit of JavaScript: no dependencies, no trackers.
 
 ```
-index.html     the landing page (hero, features, how it works, ranking, graphs, commands, FAQ)
-privacy.html   privacy policy
-terms.html     terms of service
+build.py       builds every page (run: python3 build.py)
+index.html     home: the Sailor bots, why they're separate, FAQ
+sailor.html    the Sailor partnerships bot
+roadmap.html   Sailor General, Security, Socials and Radio (coming soon)
+docs.html …    documentation pages (content lives in build.py)
+privacy.html   privacy policy (edit the file; build.py only refreshes its header and footer)
+terms.html     terms of service (same)
 404.html       page not found
-assets/        css, js, and images (emoji, sample graphs, social preview)
+assets/        css, js and images
 .nojekyll      tells GitHub Pages to serve the files as they are
 ```
+
+Edit `build.py`, then run `python3 build.py` to regenerate the pages.
 
 ## Preview locally
 

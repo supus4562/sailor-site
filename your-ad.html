@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your ad · Sailor docs</title>
   <meta name="description" content="What to write, what gets removed, how your link works.">
-  <meta name="theme-color" content="#1e1b2e">
+  <meta name="theme-color" content="#0e0d13">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your ad · Sailor docs">
+  <meta property="og:description" content="What to write, what gets removed, how your link works.">
+  <meta property="og:image" content="https://usesailor.vercel.app/assets/img/og.png">
+  <meta property="og:url" content="https://usesailor.vercel.app/your-ad.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -13,15 +19,16 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Sailor home"><img src="assets/img/sailor_moon.png" alt="" width="34" height="34"> Sailor</a>
+      <a class="brand" href="index.html" aria-label="Sailor home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 13.4A8.6 8.6 0 0 1 10.6 3.4a8.6 8.6 0 1 0 10 10z"/></svg> Sailor</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <nav aria-label="Main">
         <ul id="nav-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="docs.html">Docs</a></li>
-          <li><a href="commands.html">Commands</a></li>
+          <li><a href="index.html#bots">Bots</a></li>
+          <li><a href="sailor.html">Sailor</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="docs.html" aria-current="page">Docs</a></li>
           <li><a href="https://discord.gg/sailor">Support</a></li>
-          <li><a class="btn btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1579249074178367490&amp;permissions=84993&amp;scope=bot%20applications.commands">Add to Discord</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1579249074178367490&amp;permissions=84993&amp;scope=bot%20applications.commands">Add Sailor</a></li>
         </ul>
       </nav>
     </div>
@@ -29,22 +36,22 @@
   <main id="main">
     <div class="wrap docs-layout">
       <aside class="docs-side" aria-label="Documentation">
-        <p class="docs-label">Docs</p>
+        <p class="docs-label">Sailor docs</p>
         <ul>
-<li><a href="docs.html">Overview</a></li>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="your-ad.html" class="on">Your ad</a></li>
-<li><a href="customize.html">Customize</a></li>
-<li><a href="matching.html">Matching and filters</a></li>
-<li><a href="ranking.html">How ads are ranked</a></li>
-<li><a href="frequency.html">Frequency and tidy channel</a></li>
-<li><a href="stats.html">Stats, graphs and weekly updates</a></li>
-<li><a href="invites.html">Invite leaderboard</a></li>
-<li><a href="boosts.html">Bump and partner of the week</a></li>
-<li><a href="tools.html">Tools, giveaways and welcome</a></li>
-<li><a href="commands.html">Commands</a></li>
-<li><a href="safety.html">Rules and safety</a></li>
-<li><a href="hosting.html">Run your own Sailor</a></li>
+          <li><a href="docs.html">Overview</a></li>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="your-ad.html" class="on">Your ad</a></li>
+          <li><a href="customize.html">Customize</a></li>
+          <li><a href="matching.html">Matching and filters</a></li>
+          <li><a href="ranking.html">How ads are ranked</a></li>
+          <li><a href="frequency.html">Frequency and tidy channel</a></li>
+          <li><a href="stats.html">Stats, graphs and weekly updates</a></li>
+          <li><a href="invites.html">Invite leaderboard</a></li>
+          <li><a href="boosts.html">Bump and partner of the week</a></li>
+          <li><a href="tools.html">Tools, giveaways and welcome</a></li>
+          <li><a href="commands.html">Commands</a></li>
+          <li><a href="safety.html">Rules and safety</a></li>
+          <li><a href="hosting.html">Run your own Sailor</a></li>
         </ul>
       </aside>
       <article class="doc">
@@ -74,14 +81,31 @@
     </div>
   </main>
   <footer class="site">
-    <div class="wrap foot-grid">
-      <div>☾ Sailor · © <span id="year">2026</span><br>Not affiliated with Discord.</div>
-      <ul>
-        <li><a href="docs.html">Docs</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="terms.html">Terms</a></li>
-        <li><a href="https://discord.gg/sailor">Support</a></li>
-      </ul>
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-brand">
+          <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 13.4A8.6 8.6 0 0 1 10.6 3.4a8.6 8.6 0 1 0 10 10z"/></svg> Sailor</a>
+          <p>Focused Discord bots for growing and running a community.</p>
+        </div>
+        <div><h4>Bots</h4><ul>
+          <li><a href="sailor.html">Sailor</a></li>
+          <li><a href="roadmap.html#general">Sailor General</a><span class="soon">soon</span></li>
+          <li><a href="roadmap.html#security">Sailor Security</a><span class="soon">soon</span></li>
+          <li><a href="roadmap.html#socials">Sailor Socials</a><span class="soon">soon</span></li>
+          <li><a href="roadmap.html#radio">Sailor Radio</a><span class="soon">soon</span></li>
+        </ul></div>
+        <div><h4>Resources</h4><ul>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="commands.html">Commands</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="https://discord.gg/sailor">Support server</a></li>
+        </ul></div>
+        <div><h4>Legal</h4><ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul></div>
+      </div>
+      <div class="foot-base"><span>© <span id="year">2026</span> Sailor</span><span>Not affiliated with Discord.</span></div>
     </div>
   </footer>
   <script src="assets/js/main.js"></script>
