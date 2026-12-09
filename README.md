@@ -2,7 +2,7 @@
 
 Live at **https://usesailor.vercel.app**.
 
-The website for the Sailor family of Discord bots. Plain HTML, CSS and a tiny bit of JavaScript: no dependencies, no trackers.
+The website for Sailor Leagues, a family of Discord bots. All artwork is original and drawn in code (SVG and Pillow). Plain HTML, CSS and a tiny bit of JavaScript: no dependencies, no trackers.
 
 ```
 build.py       builds every page (run: python3 build.py)

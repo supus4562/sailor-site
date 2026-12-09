@@ -463,7 +463,7 @@ def header(current=""):
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Sailor home">{icon("moon")} Sailor</a>
+      <a class="brand" href="index.html" aria-label="Sailor Leagues home">{icon("moon")} <span>Sailor <em>Leagues</em></span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <nav aria-label="Main">
         <ul id="nav-list">
@@ -484,8 +484,8 @@ def footer():
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
-          <a class="brand" href="index.html">{icon("moon")} Sailor</a>
-          <p>Focused Discord bots for growing and running a community.</p>
+          <a class="brand" href="index.html">{icon("moon")} <span>Sailor <em>Leagues</em></span></a>
+          <p>A league of Discord bots, each with one job, for growing and running a community.</p>
         </div>
         <div><h4>Bots</h4><ul>
 {bots}
@@ -501,7 +501,7 @@ def footer():
           <li><a href="terms.html">Terms</a></li>
         </ul></div>
       </div>
-      <div class="foot-base"><span>© <span id="year">2026</span> Sailor</span><span>Not affiliated with Discord.</span></div>
+      <div class="foot-base"><span>© <span id="year">2026</span> Sailor Leagues</span><span>Not affiliated with Discord.</span></div>
     </div>
   </footer>
   <script src="assets/js/main.js"></script>
@@ -513,6 +513,73 @@ def footer():
 def write(name, html):
     with open(os.path.join(SITE, name), "w") as f:
         f.write(html)
+
+
+# =====================================================================================================================
+# Original artwork: a halftone moon in a red-and-indigo swirl, concentric rings, sparkles and grain.
+# Drawn here in SVG (no outside images), in the style of 90s anime posters and risograph prints.
+# =====================================================================================================================
+def _rings(cx, cy, n, gap, color, opacity, width=2.2):
+    return "".join(f'<circle cx="{cx}" cy="{cy}" r="{gap * (i + 1)}" fill="none" stroke="{color}" stroke-width="{width}" opacity="{opacity}"/>' for i in range(n))
+
+
+def _sparkle(x, y, size, color):
+    s, t = size, size * 0.22
+    return (f'<path d="M{x} {y - s} C{x + t} {y - t} {x + t} {y - t} {x + s} {y} C{x + t} {y + t} {x + t} {y + t} {x} {y + s} '
+            f'C{x - t} {y + t} {x - t} {y + t} {x - s} {y} C{x - t} {y - t} {x - t} {y - t} {x} {y - s}Z" fill="{color}"/>')
+
+
+def hero_art():
+    rings = (_rings(70, 70, 5, 13, "#ff7aa8", .45) + _rings(455, 95, 4, 13, "#ff7aa8", .35) + _rings(470, 500, 6, 13, "#ff7aa8", .35)
+             + _rings(60, 470, 4, 13, "#ff7aa8", .3) + _rings(260, 30, 3, 13, "#ff7aa8", .25))
+    # brushed swirl bands around the moon
+    bands = ""
+    for i, (r, w, dash, rot, col, op) in enumerate([
+        (150, 34, "380 140", -20, "#1a1140", .95), (192, 26, "300 220", 40, "#2a1b63", .9), (232, 30, "420 180", 160, "#1a1140", .9),
+        (270, 22, "260 260", 80, "#3a2390", .75), (305, 28, "340 300", 220, "#1a1140", .85), (174, 10, "120 200", 110, "#6b46d8", .6),
+        (252, 8, "90 160", 10, "#6b46d8", .55), (330, 14, "200 240", 300, "#2a1b63", .7)]):
+        bands += (f'<circle cx="270" cy="285" r="{r}" fill="none" stroke="{col}" stroke-width="{w}" stroke-dasharray="{dash}" '
+                  f'stroke-linecap="round" opacity="{op}" transform="rotate({rot} 270 285)"/>')
+    sparkles = (_sparkle(110, 210, 14, "#fdf3e3") + _sparkle(430, 230, 10, "#7fe9ef") + _sparkle(395, 455, 16, "#fdf3e3")
+                + _sparkle(150, 420, 9, "#f6dc7c") + _sparkle(330, 95, 8, "#7fe9ef") + _sparkle(205, 505, 7, "#fdf3e3"))
+    stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fdf3e3" opacity=".8"/>' for x, y, r in
+                    [(185, 150, 1.6), (360, 170, 1.4), (405, 330, 1.8), (140, 330, 1.3), (300, 470, 1.5), (230, 400, 1.2), (350, 400, 1.2)])
+    return f"""<svg class="hero-art" viewBox="0 0 540 560" role="img" aria-label="A glowing halftone moon inside a red and indigo swirl, with sparkles">
+            <defs>
+              <pattern id="ht-red" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="4.5" cy="4.5" r="2" fill="#ff4f8b" opacity=".5"/></pattern>
+              <pattern id="ht-moon" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.5" fill="#b9831f" opacity=".6"/></pattern>
+              <pattern id="ht-dark" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.8" fill="#0c0820" opacity=".55"/></pattern>
+              <radialGradient id="moon-glow"><stop offset=".55" stop-color="#f6dc7c" stop-opacity=".55"/><stop offset="1" stop-color="#f6dc7c" stop-opacity="0"/></radialGradient>
+              <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0c0820" stop-opacity=".55"/></radialGradient>
+              <clipPath id="moon-clip"><circle cx="270" cy="285" r="96"/></clipPath>
+              <clipPath id="frame"><rect width="540" height="560" rx="20"/></clipPath>
+              <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  0 0 0 .22 0"/></filter>
+            </defs>
+            <g clip-path="url(#frame)">
+              <rect width="540" height="560" fill="#d81f36"/>
+              <rect width="540" height="560" fill="url(#ht-red)"/>
+              {rings}
+              {bands}
+              <circle cx="270" cy="285" r="150" fill="url(#moon-glow)"/>
+              <circle cx="270" cy="285" r="96" fill="#f6dc7c"/>
+              <g clip-path="url(#moon-clip)">
+                <rect x="160" y="180" width="220" height="220" fill="url(#ht-moon)"/>
+                <circle cx="240" cy="250" r="22" fill="#e9bf55"/><circle cx="300" cy="320" r="15" fill="#e9bf55"/>
+                <circle cx="300" cy="240" r="9" fill="#e9bf55"/><circle cx="232" cy="330" r="11" fill="#e9bf55"/>
+                <circle cx="318" cy="300" r="96" fill="#1a1140" opacity=".42"/>
+                <circle cx="318" cy="300" r="96" fill="url(#ht-dark)"/>
+              </g>
+              {stars}
+              {sparkles}
+              <rect width="540" height="560" fill="url(#vignette)"/>
+              <rect width="540" height="560" filter="url(#grain)"/>
+            </g>
+          </svg>"""
+
+
+TICKER = " ✦ ".join(["Sailor Leagues", "Sailor · Partnerships", "General · Everyday tools", "Security · Protection",
+                       "Socials · Alerts", "Radio · Music"] * 2) + " ✦"
+HERO_ART = hero_art()
 
 
 # =====================================================================================================================
@@ -532,33 +599,30 @@ def bot_card(slug, name, job, live, line, points):
 
 
 def home():
-    roster = "\n".join(
-        f"""          <li><a href="{"sailor.html" if live else "roadmap.html#" + slug}">{avatar(slug)}<span class="who"><span class="name">{name}</span><span class="role">{job}</span></span>{status(live)}</a></li>"""
-        for slug, name, job, live, _, _ in BOTS)
     cards = "\n".join(bot_card(*b) for b in BOTS)
-    return head("Sailor · focused Discord bots for your community",
+    return head("Sailor Leagues · a league of Discord bots",
                 "Sailor runs automated partnerships for Discord servers today. Sailor General, Security, Socials and Radio are coming soon.") + header("home") + f"""
   <main id="main">
-    <section class="hero">
+    <section class="hero home-hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="label">Discord bots</span>
-          <h1>Focused bots for running a Discord community.</h1>
-          <p class="lead">Sailor started as an automated partner network. It's becoming a small family of bots, each built for one job: growth, everyday tools, security, social alerts and radio. Add only the ones your server needs.</p>
+          <span class="label">Sailor Leagues · Discord bots</span>
+          <h1>A league of Discord bots, <span class="mark">each with one job.</span></h1>
+          <p class="lead">Sailor Leagues began with Sailor, an automated partner network. Four more bots are on the way for everyday tools, security, social alerts and radio. Add only the ones your server needs.</p>
           <div class="cta">
             <a class="btn btn-primary" href="{ADD}">Add Sailor to Discord</a>
             <a class="btn btn-ghost" href="roadmap.html">See what's coming</a>
           </div>
           <ul class="facts"><li>Free to use</li><li>Slash commands and <code>;</code> prefix</li><li>Never DMs your members</li></ul>
         </div>
-        <div class="roster" aria-label="The Sailor bots">
-          <div class="roster-head"><span>Sailor bots</span><span>1 available · 4 coming</span></div>
-          <ul>
-{roster}
-          </ul>
+        <div class="art-frame">
+          {HERO_ART}
+          <span class="vertical" aria-hidden="true">Sailor Leagues</span>
+          <div class="ticket"><span class="status live">1 available</span><span class="status">4 coming soon</span></div>
         </div>
       </div>
     </section>
+    <div class="ticker" aria-hidden="true"><div>{TICKER}</div></div>
 
     <section id="bots">
       <div class="wrap">
@@ -607,7 +671,7 @@ def home():
         <details><summary>When will the new bots be ready?</summary><p>Each one launches when it's built and tested, not on a fixed date. Launches are announced first in the <a href="{SUPPORT}">support server</a>.</p></details>
         <details><summary>Where do giveaways, polls and welcome cards go?</summary><p>They work in Sailor today. Once Sailor General launches, the everyday tools will live there and Sailor will focus on partnerships. Any change will be announced in the support server before it happens.</p></details>
         <details><summary>Will Sailor Radio play YouTube?</summary><p>No. It will play internet radio stations, SoundCloud and direct audio links: sources it's allowed to stream.</p></details>
-        <details><summary>Who makes Sailor?</summary><p>An independent project, not affiliated with Discord. Ideas and questions are welcome in the <a href="{SUPPORT}">support server</a>.</p></details>
+        <details><summary>Who makes Sailor Leagues?</summary><p>An independent project, not affiliated with Discord. Ideas and questions are welcome in the <a href="{SUPPORT}">support server</a>.</p></details>
       </div>
     </section>
 
@@ -654,10 +718,10 @@ def sailor_page():
                 "Sailor swaps your server's ad with matching servers, keeps your invite link alive and shows what it brings in.",
                 "sailor.html") + header("sailor") + f"""
   <main id="main">
-    <section class="hero">
+    <section class="hero home-hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="label">Sailor · Partnerships · Available</span>
+          <span class="label">Sailor Leagues · Sailor · Partnerships</span>
           <h1>Partnerships on autopilot.</h1>
           <p class="lead">Sailor trades your server's ad with servers like yours, keeps your invite link alive, and shows you who it brought in. Setup takes about two minutes.</p>
           <div class="cta">
@@ -791,14 +855,14 @@ def roadmap_page():
           <div class="road-body"><p>{text}</p><ul>{lis}</ul></div>
         </article>""")
     rows = "\n".join(rows)
-    return head("Roadmap · Sailor", "What's coming next: Sailor General, Sailor Security, Sailor Socials and Sailor Radio.",
+    return head("Roadmap · Sailor Leagues", "What's coming next: Sailor General, Sailor Security, Sailor Socials and Sailor Radio.",
                 "roadmap.html") + header("roadmap") + f"""
   <main id="main">
-    <section class="hero" style="padding-bottom:48px">
+    <section class="hero home-hero" style="padding-bottom:48px">
       <div class="wrap">
-        <span class="label">Roadmap</span>
+        <span class="label">Sailor Leagues · Roadmap</span>
         <h1>What's coming next.</h1>
-        <p class="lead">Four new bots are in the works. Here's what each one is for and what it will do at launch. There are no dates: each launches when it's built and tested.</p>
+        <p class="lead">Four new bots are joining the league. Here's what each one is for and what it will do at launch. There are no dates: each launches when it's built and tested.</p>
       </div>
     </section>
     <section class="first" style="padding-top:0">
@@ -830,7 +894,7 @@ def page(slug, title, desc, body):
     if idx < len(PAGES) - 1:
         n = PAGES[idx + 1]
         nav += f'<a class="next" href="{n[0]}.html">{n[1]} &rarr;</a>'
-    return head(f"{title} · Sailor docs", desc, f"{slug}.html") + header("docs") + f"""
+    return head(f"{title} · Sailor docs · Sailor Leagues", desc, f"{slug}.html") + header("docs") + f"""
   <main id="main">
     <div class="wrap docs-layout">
       <aside class="docs-side" aria-label="Documentation">
