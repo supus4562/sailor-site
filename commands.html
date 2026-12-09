@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Commands · Sailor docs · Sailor Leagues</title>
-  <meta name="description" content="Every command, slash and prefix.">
+  <meta name="description" content="Every command, your server's prefix, and /help.">
   <meta name="theme-color" content="#0e0d13">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Commands · Sailor docs · Sailor Leagues">
-  <meta property="og:description" content="Every command, slash and prefix.">
+  <meta property="og:description" content="Every command, your server's prefix, and /help.">
   <meta property="og:image" content="https://usesailor.vercel.app/assets/img/og.png">
   <meta property="og:url" content="https://usesailor.vercel.app/commands.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -58,7 +58,7 @@
       <article class="doc">
         <h1>Commands</h1>
 
-<p class="lead">Every command works two ways: as a slash command (<code>/partner stats</code>) and with the text prefix (<code>;partner stats</code>).</p>
+<p class="lead">Every command works two ways: as a slash command (<code>/partner stats</code>) and with the text prefix (<code>;partner stats</code>). The prefix is <code>;</code> unless your server changed it. This page uses <code>;</code>.</p>
 <div class="table-scroll"><table class="cmds">
 <thead><tr><th>Slash</th><th>Prefix</th><th>What it does</th></tr></thead>
 <tbody>
@@ -96,17 +96,37 @@
 <tr><td>/welcome show</td><td>;welcome</td><td>See your welcome settings</td></tr>
 <tr><td>/welcome test</td><td>;welcome test</td><td>Send a sample welcome for yourself</td></tr>
 <tr><td>/welcome off</td><td>;welcome off</td><td>Turn welcome messages off</td></tr>
+<tr class="group-row"><td colspan="3">Settings</td></tr>
+<tr><td>/prefix show</td><td>;prefix</td><td>See this server's prefix</td></tr>
+<tr><td>/prefix set</td><td>;prefix set !</td><td>Change the prefix for this server, 1 to 5 characters with no spaces (Manage Server)</td></tr>
+<tr><td>/prefix reset</td><td>;prefix reset</td><td>Go back to the default <code>;</code> (Manage Server)</td></tr>
 <tr class="group-row"><td colspan="3">Sailor</td></tr>
-<tr><td>/help</td><td>;help</td><td>Everything Sailor can do. <code>;help partner stats</code> explains one command</td></tr>
+<tr><td>/help</td><td>;help</td><td>Everything Sailor can do, one topic per page. <code>;help giveaway</code> opens a topic, <code>;help partner stats</code> explains one command</td></tr>
 <tr><td>/ping</td><td>;ping</td><td>Check latency</td></tr>
 <tr><td>/about</td><td>;about</td><td>About Sailor</td></tr>
 <tr><td>/invite</td><td>;invite</td><td>Add Sailor to your own server</td></tr>
 <tr><td>/privacy</td><td>;privacy</td><td>What Sailor stores</td></tr>
 </tbody></table></div>
-<h2>Good to know</h2>
+<h2>Your own prefix</h2>
+<p>Each server can pick its own prefix. Someone with <b>Manage Server</b> runs <code>;prefix set !</code>, and from then on that server types <code>!help</code>, <code>!gw list</code> and so on. The old <code>;</code> stops working there, and other servers aren't affected. <code>!prefix reset</code> goes back to <code>;</code>.</p>
 <ul>
+  <li>A prefix is 1 to 5 characters with no spaces, like <code>!</code>, <code>?</code> or <code>s.</code>. It can't start with <code>/</code>, <code>@</code>, <code>#</code> or <code>&lt;</code>, because those clash with Discord itself.</li>
+  <li>Slash commands and mentioning the bot (<code>@Sailor help</code>) always work, whatever the prefix.</li>
+  <li>Forgot it? Mention <code>@Sailor</code> with nothing else and it replies with this server's prefix.</li>
+</ul>
+<h2>Using /help</h2>
+<p><code>/help</code> opens one topic at a time instead of one long list. Turn pages with <b>◂ Back</b> and <b>Next ▸</b>, or jump to a topic with the menu. The first page explains how to type commands, then each topic gets its own page:</p>
+<ol>
+  <li>Start here</li><li>Partners: how it works</li><li>Partners: commands</li><li>How matches are picked</li>
+  <li>Graphs and stats</li><li>Safety and NSFW</li><li>Giveaways: how they work</li><li>Giveaways: commands</li>
+  <li>Invites and activity</li><li>Welcome messages</li><li>Tools</li><li>Settings and Sailor</li>
+</ol>
+<p>Each command shows what it does, an example you can copy (with your server's prefix), and who can use it. In the examples, <code>&lt;prize&gt;</code> means you have to fill it in and <code>[user]</code> means you can leave it out. Don't type the brackets.</p>
+<ul>
+  <li><code>;help giveaway</code> or <code>;help partner</code> opens that topic's page.</li>
+  <li><code>;help partner stats</code> explains one command: its slash and prefix forms, an example, and other names for it.</li>
   <li>Typing <code>;partner</code> on its own opens the settings panel.</li>
-  <li>Slash commands and mentioning the bot (<code>@Sailor help</code>) always work. Prefix commands rely on Discord's Message Content setting being enabled for the bot.</li>
+  <li>Prefix commands rely on Discord's Message Content setting being enabled for the bot.</li>
   <li><code>/help</code> only shows owner commands to the bot owner.</li>
 </ul>
 

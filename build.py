@@ -22,7 +22,7 @@ PAGES = [
  ("invites", "Invite leaderboard", "Who brought in the most people."),
  ("boosts", "Bump and partner of the week", "Free ways to get seen more."),
  ("tools", "Tools, giveaways and welcome", "Server info, polls, reminders, activity, giveaways and welcome cards."),
- ("commands", "Commands", "Every command, slash and prefix."),
+ ("commands", "Commands", "Every command, your server's prefix, and /help."),
  ("safety", "Rules and safety", "NSFW, blocks, review and what Sailor never does."),
  ("hosting", "Run your own Sailor", "Self-hosting notes."),
 ]
@@ -42,7 +42,7 @@ BODY["docs"] = """
   <a class="card" href="invites.html"><h3>Invite leaderboard</h3><p>Top inviters, including the vanity link.</p></a>
   <a class="card" href="boosts.html"><h3>Bump and partner of the week</h3><p>Free ways to get your ad seen more. Nobody can pay for them.</p></a>
   <a class="card" href="tools.html"><h3>Tools, giveaways and welcome</h3><p>Server info, polls, reminders, message activity, giveaways with requirements, and welcome cards.</p></a>
-  <a class="card" href="commands.html"><h3>Commands</h3><p>Slash and <code>;</code> prefix, side by side.</p></a>
+  <a class="card" href="commands.html"><h3>Commands</h3><p>Slash and prefix side by side, your own prefix, and how <code>/help</code> works.</p></a>
   <a class="card" href="safety.html"><h3>Rules and safety</h3><p>NSFW tagging, blocks, review and what Sailor never reads.</p></a>
 </div>
 <h2>The idea in four lines</h2>
@@ -59,14 +59,15 @@ BODY["getting-started"] = """
 <h2>Before you start</h2>
 <p>In the channel where partner ads should appear, give Sailor these permissions: <b>View Channel, Send Messages, Embed Links, Read Message History and Create Invite</b>. If Sailor can't post three times in a row, your server leaves the network and is told why.</p>
 <h2>Steps</h2>
+<p><b>Add Sailor</b> with the button above, then run <code>/partner panel</code> (or <code>;partner</code>). Until your server has joined, the panel walks you through setup one step at a time. Each step has <b>◂ Back</b> and <b>Next ▸</b> buttons and shows how far you are, like <b>Step 2 of 4</b>.</p>
 <ol>
-  <li><b>Add Sailor</b> with the button above, then run <code>/partner panel</code> (or <code>;partner</code>).</li>
-  <li><b>Pick the channel</b> where partner ads should appear, using the channel menu on the panel.</li>
-  <li><b>Edit ad.</b> Write a title and a description. A banner image link and your area are optional.</li>
-  <li><b>Preview.</b> It works even before you write anything, using a sample, so you can see what an ad looks like.</li>
-  <li><b>Join network.</b> Read the rules, then press <b>I accept · Join network</b>.</li>
+  <li><b>Pick a channel.</b> Choose where other servers' ads will appear, and how often a new one arrives. <b>Next ▸</b> unlocks once a channel is picked.</li>
+  <li><b>About your server.</b> Optional. Topics, region, time zone and vibe help Sailor find servers like yours. They only make a match more likely and never block anyone, so skip anything that doesn't fit.</li>
+  <li><b>Write your ad.</b> Press <b>Write ad</b>: a title and a description. A banner image link and your area are optional. Press <b>Preview</b> to see it the way other servers will.</li>
+  <li><b>Join.</b> Read the rules, then press <b>I accept · Join network</b>.</li>
 </ol>
-<p>The first page of the panel is a checklist (channel, ad, network). Its <b>Next step</b> line always tells you what's left.</p>
+<p>If you stop halfway, <code>/partner panel</code> brings you back to the step you hadn't finished. Prefer to see everything at once? Press <b>Full panel</b>, and use <b>Step by step ▸</b> to go back to the steps. Once you've joined, <code>/partner panel</code> opens the full panel with every setting.</p>
+<p>Want to read it first? <code>/partner guide</code> explains each step on its own page.</p>
 <div class="callout"><b>If a button says "not yet":</b> it just means a step is missing. For example, you can't join before you've written an ad. The message tells you which step to do next.</div>
 <h2>After you join</h2>
 <ul>
@@ -218,7 +219,7 @@ BODY["invites"] = """
 """
 
 BODY["commands"] = """
-<p class="lead">Every command works two ways: as a slash command (<code>/partner stats</code>) and with the text prefix (<code>;partner stats</code>).</p>
+<p class="lead">Every command works two ways: as a slash command (<code>/partner stats</code>) and with the text prefix (<code>;partner stats</code>). The prefix is <code>;</code> unless your server changed it. This page uses <code>;</code>.</p>
 <div class="table-scroll"><table class="cmds">
 <thead><tr><th>Slash</th><th>Prefix</th><th>What it does</th></tr></thead>
 <tbody>
@@ -256,17 +257,37 @@ BODY["commands"] = """
 <tr><td>/welcome show</td><td>;welcome</td><td>See your welcome settings</td></tr>
 <tr><td>/welcome test</td><td>;welcome test</td><td>Send a sample welcome for yourself</td></tr>
 <tr><td>/welcome off</td><td>;welcome off</td><td>Turn welcome messages off</td></tr>
+<tr class="group-row"><td colspan="3">Settings</td></tr>
+<tr><td>/prefix show</td><td>;prefix</td><td>See this server's prefix</td></tr>
+<tr><td>/prefix set</td><td>;prefix set !</td><td>Change the prefix for this server, 1 to 5 characters with no spaces (Manage Server)</td></tr>
+<tr><td>/prefix reset</td><td>;prefix reset</td><td>Go back to the default <code>;</code> (Manage Server)</td></tr>
 <tr class="group-row"><td colspan="3">Sailor</td></tr>
-<tr><td>/help</td><td>;help</td><td>Everything Sailor can do. <code>;help partner stats</code> explains one command</td></tr>
+<tr><td>/help</td><td>;help</td><td>Everything Sailor can do, one topic per page. <code>;help giveaway</code> opens a topic, <code>;help partner stats</code> explains one command</td></tr>
 <tr><td>/ping</td><td>;ping</td><td>Check latency</td></tr>
 <tr><td>/about</td><td>;about</td><td>About Sailor</td></tr>
 <tr><td>/invite</td><td>;invite</td><td>Add Sailor to your own server</td></tr>
 <tr><td>/privacy</td><td>;privacy</td><td>What Sailor stores</td></tr>
 </tbody></table></div>
-<h2>Good to know</h2>
+<h2>Your own prefix</h2>
+<p>Each server can pick its own prefix. Someone with <b>Manage Server</b> runs <code>;prefix set !</code>, and from then on that server types <code>!help</code>, <code>!gw list</code> and so on. The old <code>;</code> stops working there, and other servers aren't affected. <code>!prefix reset</code> goes back to <code>;</code>.</p>
 <ul>
+  <li>A prefix is 1 to 5 characters with no spaces, like <code>!</code>, <code>?</code> or <code>s.</code>. It can't start with <code>/</code>, <code>@</code>, <code>#</code> or <code>&lt;</code>, because those clash with Discord itself.</li>
+  <li>Slash commands and mentioning the bot (<code>@Sailor help</code>) always work, whatever the prefix.</li>
+  <li>Forgot it? Mention <code>@Sailor</code> with nothing else and it replies with this server's prefix.</li>
+</ul>
+<h2>Using /help</h2>
+<p><code>/help</code> opens one topic at a time instead of one long list. Turn pages with <b>◂ Back</b> and <b>Next ▸</b>, or jump to a topic with the menu. The first page explains how to type commands, then each topic gets its own page:</p>
+<ol>
+  <li>Start here</li><li>Partners: how it works</li><li>Partners: commands</li><li>How matches are picked</li>
+  <li>Graphs and stats</li><li>Safety and NSFW</li><li>Giveaways: how they work</li><li>Giveaways: commands</li>
+  <li>Invites and activity</li><li>Welcome messages</li><li>Tools</li><li>Settings and Sailor</li>
+</ol>
+<p>Each command shows what it does, an example you can copy (with your server's prefix), and who can use it. In the examples, <code>&lt;prize&gt;</code> means you have to fill it in and <code>[user]</code> means you can leave it out. Don't type the brackets.</p>
+<ul>
+  <li><code>;help giveaway</code> or <code>;help partner</code> opens that topic's page.</li>
+  <li><code>;help partner stats</code> explains one command: its slash and prefix forms, an example, and other names for it.</li>
   <li>Typing <code>;partner</code> on its own opens the settings panel.</li>
-  <li>Slash commands and mentioning the bot (<code>@Sailor help</code>) always work. Prefix commands rely on Discord's Message Content setting being enabled for the bot.</li>
+  <li>Prefix commands rely on Discord's Message Content setting being enabled for the bot.</li>
   <li><code>/help</code> only shows owner commands to the bot owner.</li>
 </ul>
 """
@@ -709,10 +730,10 @@ def sailor_page():
     <section id="how">
       <div class="wrap">
         <div class="section-head"><span class="tag">Setup</span><h2>Live in about two minutes.</h2>
-          <p>The panel keeps a checklist and always shows the next step.</p></div>
+          <p>The panel walks you through it one step at a time, with Back and Next.</p></div>
         <ol class="steps">
           <li class="card"><h3>Open the panel</h3><p>Run <code>/partner panel</code>. You need Manage Server.</p></li>
-          <li class="card"><h3>Pick a channel</h3><p>Choose where partner ads appear and let Sailor create invites there.</p></li>
+          <li class="card"><h3>Pick a channel</h3><p>Choose where partner ads appear. Then, if you like, tell Sailor your topics and region.</p></li>
           <li class="card"><h3>Write your ad</h3><p>A title, a description and an optional banner. Links and pings are removed for you.</p></li>
           <li class="card"><h3>Join the network</h3><p>The first partner ad arrives within a couple of minutes.</p></li>
         </ol>
