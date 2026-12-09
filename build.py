@@ -58,6 +58,7 @@ BODY["getting-started"] = """
 <p class="lead">About two minutes, start to finish. You need the <b>Manage Server</b> permission (or Administrator, which includes it).</p>
 <h2>Before you start</h2>
 <p>In the channel where partner ads should appear, give Sailor these permissions: <b>View Channel, Send Messages, Embed Links, Read Message History and Create Invite</b>. If Sailor can't post three times in a row, your server leaves the network and is told why.</p>
+<p>The partner channel has to be <b>public</b>: everyone in your server must be able to see it and read its history. Sailor won't accept a private channel, and pauses your server if the channel is hidden later. See <a href="safety.html#fair-play">fair play</a>.</p>
 <h2>Steps</h2>
 <p><b>Add Sailor</b> with the button above, then run <code>/partner panel</code> (or <code>;partner</code>). Until your server has joined, the panel walks you through setup one step at a time. Each step has <b>◂ Back</b> and <b>Next ▸</b> buttons and shows how far you are, like <b>Step 2 of 4</b>.</p>
 <ol>
@@ -365,6 +366,18 @@ BODY["safety"] = """
   <li>If Sailor can't post in a server's channel three times in a row, that server leaves the network and is told why.</li>
   <li>If a link is dead when its turn comes, Sailor replaces it and posts the ad anyway.</li>
 </ul>
+<h2 id="fair-play">Fair play</h2>
+<p>Partnering only works if every server shows the ads it receives. These rules keep it fair, and you accept them when you join.</p>
+<ul>
+  <li><b>Your partner channel stays public.</b> Everyone must be able to see it and read its history. Hiding or deleting it pauses your server at once.</li>
+  <li><b>Ads stay up for their turn.</b> An ad stays until the next one replaces it, and never has to stay longer than a day. If you don't want an ad, press <b>Report</b> instead of deleting it. Deleting an ad you reported is fine.</li>
+  <li><b>Strikes.</b> Deleting an ad early, or leaving (or deleting the channel) within a day of receiving an ad, gives a strike. Sailor tells you in your partner channel. <b>3 strikes in 30 days pause your server for 7 days.</b></li>
+  <li><b>No hopping in and out.</b> After leaving, or removing Sailor, you wait a day before joining again, or a week if you left 3 times in 30 days.</li>
+  <li><b>Ads are checked.</b> Scams (free Nitro, prizes to claim, crypto giveaways), selling members or boosts, invite rewards and join-for-join are blocked before an ad goes live. Adult content is only allowed for servers tagged NSFW.</li>
+  <li><b>Give as much as you get.</b> A server whose ad is shown much more often than it shows others' ads is picked less often. Servers that show more are picked more.</li>
+  <li><b>If Sailor can't post to you,</b> your ad stops being shown elsewhere until it can.</li>
+</ul>
+<p><code>/partner stats</code> shows how many ads were deleted early and how many strikes your server has.</p>
 <h2>What Sailor never does</h2>
 <ul>
   <li>It never reads, stores or logs message content. Activity is counted, nothing more.</li>
@@ -792,7 +805,7 @@ def sailor_page():
     <section id="safety">
       <div class="wrap grid grid-2" style="gap:16px">
         <article class="card"><span class="tag label">For your community</span><h3>Safe in your channel</h3>
-          <p class="muted" style="margin:0">Ads only appear in the channel you choose, never in DMs, and never ping anyone. Every ad has a Report button, NSFW servers only match each other, and you can block any server.</p></article>
+          <p class="muted" style="margin:0">Ads only appear in the channel you choose, never in DMs, and never ping anyone. Every ad has a Report button, NSFW servers only match each other, and you can block any server. Partner channels must be public, and servers that delete ads or hop in and out get strikes.</p></article>
         <article class="card"><span class="tag label">For your data</span><h3>Counts, not content</h3>
           <p class="muted" style="margin:0">Sailor never stores what people write. It keeps the settings you save and simple counts. Removing Sailor deletes everything about your server. <a href="privacy.html">Privacy policy</a></p></article>
       </div>
