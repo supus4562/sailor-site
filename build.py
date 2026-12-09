@@ -8,7 +8,7 @@ import os
 import re
 
 SITE = os.path.dirname(os.path.abspath(__file__))
-ADD = "https://discord.com/oauth2/authorize?client_id=1579249074178367490&amp;permissions=84993&amp;scope=bot%20applications.commands"
+ADD = "https://discord.com/oauth2/authorize?client_id=1397093516198412308&amp;permissions=84993&amp;scope=bot%20applications.commands"
 
 PAGES = [
  ("docs", "Overview", "Everything Sailor does, in one place."),
@@ -427,6 +427,8 @@ def status(live):
 
 
 def avatar(slug, small=False):
+    if slug == "sailor":                                  # the bot's official Discord avatar
+        return '<img class="avatar avatar-img" src="assets/img/sailor-avatar-128.webp" width="40" height="40" alt="">'
     return f'<span class="avatar t-{slug}">{icon(slug)}</span>'
 
 
@@ -502,6 +504,7 @@ def footer():
         </ul></div>
       </div>
       <div class="foot-base"><span>© <span id="year">2026</span> Sailor Leagues</span><span>Not affiliated with Discord.</span></div>
+      <p class="credits">Art: Sailor's avatar and banner (the banner is based on Vincent van Gogh's <i>The Starry Night</i>, public domain). Moon engraving: public domain (CC0) via <a href="https://www.rawpixel.com/image/6510485/psd-sticker-vintage-public-domain">rawpixel</a>.</p>
     </div>
   </footer>
   <script src="assets/js/main.js"></script>
@@ -516,70 +519,10 @@ def write(name, html):
 
 
 # =====================================================================================================================
-# Original artwork: a halftone moon in a red-and-indigo swirl, concentric rings, sparkles and grain.
-# Drawn here in SVG (no outside images), in the style of 90s anime posters and risograph prints.
+# The scrolling strip under the home hero
 # =====================================================================================================================
-def _rings(cx, cy, n, gap, color, opacity, width=2.2):
-    return "".join(f'<circle cx="{cx}" cy="{cy}" r="{gap * (i + 1)}" fill="none" stroke="{color}" stroke-width="{width}" opacity="{opacity}"/>' for i in range(n))
-
-
-def _sparkle(x, y, size, color):
-    s, t = size, size * 0.22
-    return (f'<path d="M{x} {y - s} C{x + t} {y - t} {x + t} {y - t} {x + s} {y} C{x + t} {y + t} {x + t} {y + t} {x} {y + s} '
-            f'C{x - t} {y + t} {x - t} {y + t} {x - s} {y} C{x - t} {y - t} {x - t} {y - t} {x} {y - s}Z" fill="{color}"/>')
-
-
-def hero_art():
-    rings = (_rings(70, 70, 5, 13, "#ff7aa8", .45) + _rings(455, 95, 4, 13, "#ff7aa8", .35) + _rings(470, 500, 6, 13, "#ff7aa8", .35)
-             + _rings(60, 470, 4, 13, "#ff7aa8", .3) + _rings(260, 30, 3, 13, "#ff7aa8", .25))
-    # brushed swirl bands around the moon
-    bands = ""
-    for i, (r, w, dash, rot, col, op) in enumerate([
-        (150, 34, "380 140", -20, "#1a1140", .95), (192, 26, "300 220", 40, "#2a1b63", .9), (232, 30, "420 180", 160, "#1a1140", .9),
-        (270, 22, "260 260", 80, "#3a2390", .75), (305, 28, "340 300", 220, "#1a1140", .85), (174, 10, "120 200", 110, "#6b46d8", .6),
-        (252, 8, "90 160", 10, "#6b46d8", .55), (330, 14, "200 240", 300, "#2a1b63", .7)]):
-        bands += (f'<circle cx="270" cy="285" r="{r}" fill="none" stroke="{col}" stroke-width="{w}" stroke-dasharray="{dash}" '
-                  f'stroke-linecap="round" opacity="{op}" transform="rotate({rot} 270 285)"/>')
-    sparkles = (_sparkle(110, 210, 14, "#fdf3e3") + _sparkle(430, 230, 10, "#7fe9ef") + _sparkle(395, 455, 16, "#fdf3e3")
-                + _sparkle(150, 420, 9, "#f6dc7c") + _sparkle(330, 95, 8, "#7fe9ef") + _sparkle(205, 505, 7, "#fdf3e3"))
-    stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fdf3e3" opacity=".8"/>' for x, y, r in
-                    [(185, 150, 1.6), (360, 170, 1.4), (405, 330, 1.8), (140, 330, 1.3), (300, 470, 1.5), (230, 400, 1.2), (350, 400, 1.2)])
-    return f"""<svg class="hero-art" viewBox="0 0 540 560" role="img" aria-label="A glowing halftone moon inside a red and indigo swirl, with sparkles">
-            <defs>
-              <pattern id="ht-red" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="4.5" cy="4.5" r="2" fill="#ff4f8b" opacity=".5"/></pattern>
-              <pattern id="ht-moon" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.5" fill="#b9831f" opacity=".6"/></pattern>
-              <pattern id="ht-dark" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.8" fill="#0c0820" opacity=".55"/></pattern>
-              <radialGradient id="moon-glow"><stop offset=".55" stop-color="#f6dc7c" stop-opacity=".55"/><stop offset="1" stop-color="#f6dc7c" stop-opacity="0"/></radialGradient>
-              <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0c0820" stop-opacity=".55"/></radialGradient>
-              <clipPath id="moon-clip"><circle cx="270" cy="285" r="96"/></clipPath>
-              <clipPath id="frame"><rect width="540" height="560" rx="20"/></clipPath>
-              <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  0 0 0 .22 0"/></filter>
-            </defs>
-            <g clip-path="url(#frame)">
-              <rect width="540" height="560" fill="#d81f36"/>
-              <rect width="540" height="560" fill="url(#ht-red)"/>
-              {rings}
-              {bands}
-              <circle cx="270" cy="285" r="150" fill="url(#moon-glow)"/>
-              <circle cx="270" cy="285" r="96" fill="#f6dc7c"/>
-              <g clip-path="url(#moon-clip)">
-                <rect x="160" y="180" width="220" height="220" fill="url(#ht-moon)"/>
-                <circle cx="240" cy="250" r="22" fill="#e9bf55"/><circle cx="300" cy="320" r="15" fill="#e9bf55"/>
-                <circle cx="300" cy="240" r="9" fill="#e9bf55"/><circle cx="232" cy="330" r="11" fill="#e9bf55"/>
-                <circle cx="318" cy="300" r="96" fill="#1a1140" opacity=".42"/>
-                <circle cx="318" cy="300" r="96" fill="url(#ht-dark)"/>
-              </g>
-              {stars}
-              {sparkles}
-              <rect width="540" height="560" fill="url(#vignette)"/>
-              <rect width="540" height="560" filter="url(#grain)"/>
-            </g>
-          </svg>"""
-
-
 TICKER = " ✦ ".join(["Sailor Leagues", "Sailor · Partnerships", "General · Everyday tools", "Security · Protection",
                        "Socials · Alerts", "Radio · Music"] * 2) + " ✦"
-HERO_ART = hero_art()
 
 
 # =====================================================================================================================
@@ -616,8 +559,11 @@ def home():
           <ul class="facts"><li>Free to use</li><li>Slash commands and <code>;</code> prefix</li><li>Never DMs your members</li></ul>
         </div>
         <div class="art-frame">
-          {HERO_ART}
-          <span class="vertical" aria-hidden="true">Sailor Leagues</span>
+          <img class="kana" src="assets/img/katakana.png" width="160" height="1076" alt="セーラーリーグス (Sailor Leagues in Japanese)">
+          <figure class="poster">
+            <img src="assets/img/sailor-avatar.webp" width="512" height="512" alt="Sailor's avatar: a girl in cyan, hands on her cheeks, on a red halftone background">
+            <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+          </figure>
           <div class="ticket"><span class="status live">1 available</span><span class="status">4 coming soon</span></div>
         </div>
       </div>
@@ -659,7 +605,7 @@ def home():
           <p class="lead">Write one ad and pick one channel. Sailor finds servers like yours, trades ads with them, keeps your invite link working and shows you the results.</p>
           <div class="cta"><a class="btn btn-ghost" href="sailor.html">How Sailor works</a><a class="btn btn-ghost" href="getting-started.html">Set it up in two minutes</a></div>
         </div>
-        {AD_MOCK}
+        {PROFILE}
       </div>
     </section>
 
@@ -679,6 +625,19 @@ def home():
   </main>""" + footer()
 
 
+PROFILE = """<div class="profile" aria-label="Sailor's Discord profile">
+          <div class="profile-banner"></div>
+          <img class="profile-avatar" src="assets/img/sailor-avatar-128.webp" width="96" height="96" alt="Sailor's avatar">
+          <div class="profile-body">
+            <div class="pname">Sailor <span class="badge">APP</span></div>
+            <div class="ptag">Sailor#0462 · Partnerships</div>
+            <div class="psec">About me</div>
+            <p>Automated partnerships for your server. Matched ads, a link that never dies, and graphs of how it's going. ☾</p>
+            <div class="psec">Try</div>
+            <div class="pchips"><code>/partner panel</code><code>/partner stats</code><code>/giveaway start</code></div>
+          </div>
+        </div>"""
+
 AD_MOCK = """<div class="dc" aria-label="Example partner ad posted by Sailor">
           <div class="meta"><span class="botname">Sailor</span><span class="badge">APP</span><span class="time">Today at 21:04</span></div>
           <div class="embed">
@@ -691,7 +650,7 @@ AD_MOCK = """<div class="dc" aria-label="Example partner ad posted by Sailor">
           <div class="btns"><span class="b primary">Join</span><span class="b">Report</span></div>
         </div>"""
 
-FINAL = f"""<section class="final">
+FINAL = f"""<section class="final starry">
       <div class="wrap">
         <div class="card">
           <div><h2>Start with Sailor.</h2><p>Add it, open <code>/partner panel</code>, write your ad. Follow the support server to hear when the next bots launch.</p></div>
@@ -858,11 +817,14 @@ def roadmap_page():
     return head("Roadmap · Sailor Leagues", "What's coming next: Sailor General, Sailor Security, Sailor Socials and Sailor Radio.",
                 "roadmap.html") + header("roadmap") + f"""
   <main id="main">
-    <section class="hero home-hero" style="padding-bottom:48px">
-      <div class="wrap">
-        <span class="label">Sailor Leagues · Roadmap</span>
-        <h1>What's coming next.</h1>
-        <p class="lead">Four new bots are joining the league. Here's what each one is for and what it will do at launch. There are no dates: each launches when it's built and tested.</p>
+    <section class="hero home-hero" style="padding-bottom:56px">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="label">Sailor Leagues · Roadmap</span>
+          <h1>What's coming <span class="mark">next.</span></h1>
+          <p class="lead">Four new bots are joining the league. Here's what each one is for and what it will do at launch. There are no dates: each launches when it's built and tested.</p>
+        </div>
+        <figure class="poster tilt"><img src="assets/img/moon-lady.webp" width="900" height="900" alt="A vintage engraving of a woman seated in a crescent moon, printed in red and indigo"></figure>
       </div>
     </section>
     <section class="first" style="padding-top:0">
