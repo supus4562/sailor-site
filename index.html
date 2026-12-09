@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Sailor bots · a family of calm Discord bots</title>
-  <meta name="description" content="Sailor is a family of calm Discord bots: moderation, button roles, logs, giveaways and a fair partner network. One prefix, one help, never two replies.">
+  <title>The Sailor bots · calm Discord bots, one job each</title>
+  <meta name="description" content="A small family of calm Discord bots: Sailor for everyday moderation and tools, Sailor Merchant for growth, with Security and Music on the way. One prefix, one help, never two replies.">
   <meta name="theme-color" content="#0b0912">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Sailor bots · a family of calm Discord bots">
-  <meta property="og:description" content="Sailor is a family of calm Discord bots: moderation, button roles, logs, giveaways and a fair partner network. One prefix, one help, never two replies.">
+  <meta property="og:title" content="The Sailor bots · calm Discord bots, one job each">
+  <meta property="og:description" content="A small family of calm Discord bots: Sailor for everyday moderation and tools, Sailor Merchant for growth, with Security and Music on the way. One prefix, one help, never two replies.">
   <meta property="og:image" content="https://usesailor.vercel.app/assets/img/og.png">
   <meta property="og:url" content="https://usesailor.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="nav">
-      <a class="brand" href="index.html" aria-label="The Sailor bots, home"><img src="assets/img/mark.svg" width="30" height="30" alt=""> <span>Sailor <span class="muted" style="font-weight:500">bots</span></span></a>
+      <a class="brand" href="index.html" aria-label="The Sailor bots, home"><img src="assets/img/mark.svg" width="30" height="30" alt=""> <span>Sailor <span class="muted">bots</span></span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <nav aria-label="Main">
         <ul id="nav-list">
@@ -35,180 +35,197 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>A family of Discord bots · 2 live, 2 on the way</span>
-          <h1>Calm bots, <em>one job each.</em></h1>
-          <p class="lead">The Sailor bots each do one thing well: everyday tools, growing your server, protection, music. Add only the ones you need. They share one prefix and one help, and never answer twice.</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="#family">Choose your bots</a>
-            <a class="btn btn-ghost" href="commands.html">Every command</a>
-          </div>
-          <ul class="promises"><li>Free, nothing paywalled</li><li>Never asks for Administrator</li><li>Never DMs your members</li></ul>
+    <section class="voyage" aria-label="Introduction">
+      <canvas id="sea" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1><span>Smooth</span><span>sailing.</span></h1>
+        <p class="lead">A small crew of calm Discord bots, each with one job. Add the ones your server needs. They share a prefix and a help menu, and they never talk over each other.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#crew">Meet the crew</a>
+          <a class="btn btn-ghost" href="commands.html">See every command</a>
         </div>
-        <div class="hero-art"><div class="stack"><div class="dc float" aria-label="Example: a button role panel and Sailor's private reply"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>Today at 21:04</time></div>
+      </div>
+      <span class="scroll-hint" aria-hidden="true">scroll to set sail</span>
+    </section>
+
+    <section id="crew">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The crew</h2>
+          <p>None of them is the main one. Each has one job and asks only for the permissions that job needs, so you can add one, two, or all of them.</p>
+        </div>
+        <div class="crew">
+        <article class="mate" id="bot-sailor">
+          <div class="portrait"><img src="assets/img/sailor-pfp.webp" width="256" height="256" loading="lazy" alt="Sailor's avatar"></div><span class="state">Live</span>
+          <h3>Sailor</h3>
+          <span class="job">everyday utility</span>
+          <p>The calm, everyday bot: moderation, roles, logs, giveaways and the small things a server reaches for.</p>
+          <a class="go" href="sailor.html">Meet Sailor</a>
+        </article>
+        <article class="mate" id="bot-merchant">
+          <div class="portrait"><img src="assets/img/merchant-pfp.webp" width="256" height="256" loading="lazy" alt="Sailor Merchant's avatar"></div><span class="state">Live</span>
+          <h3>Sailor Merchant</h3>
+          <span class="job">growth</span>
+          <p>Grows your server: trades ads with servers like yours, keeps your invite link alive, and shows what it brings in.</p>
+          <a class="go" href="merchant.html">Meet Sailor Merchant</a>
+        </article>
+        <article class="mate later" id="bot-security">
+          <div class="portrait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7.5-3.6 7.5-9.5V5.4L12 2.5 4.5 5.4V12c0 5.9 7.5 9.5 7.5 9.5z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></div><span class="state">On the horizon</span>
+          <h3>Sailor Security</h3>
+          <span class="job">protection</span>
+          <p>Stops raids and nukes, then puts back what was deleted.</p>
+          <a class="go" href="roadmap.html#security">Read the plan</a>
+        </article>
+        <article class="mate later" id="bot-music">
+          <div class="portrait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span class="state">On the horizon</span>
+          <h3>Sailor Music</h3>
+          <span class="job">music</span>
+          <p>Music and radio for your voice channels.</p>
+          <a class="go" href="roadmap.html#music">Read the plan</a>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap work">
+        <div>
+          <div class="section-head" style="margin-bottom:32px">
+            <h2>Watch them work</h2>
+            <p>Pick something. This is how it looks in your server, down to the buttons.</p>
+          </div>
+          <ul class="features" role="tablist" aria-label="Features">
+            <li><button role="tab" data-k="roles" data-ch="roles" aria-selected="true" tabindex="0" aria-controls="pane-roles">
+              <span class="fname">Button roles</span><span class="fbot">Sailor</span><span class="fdesc">Members pick their own roles. One from a set, as many as they like, or add-only for verification.</span></button></li>
+            <li><button role="tab" data-k="logs" data-ch="mod-logs" aria-selected="false" tabindex="-1" aria-controls="pane-logs">
+              <span class="fname">Logs that name names</span><span class="fbot">Sailor</span><span class="fdesc">Bans, kicks, timeouts and role changes, each with who did it and why. Never what anyone wrote.</span></button></li>
+            <li><button role="tab" data-k="partners" data-ch="partners" aria-selected="false" tabindex="-1" aria-controls="pane-partners">
+              <span class="fname">Partner ads</span><span class="fbot">Sailor Merchant</span><span class="fdesc">Trade ads with servers like yours, matched by size, topic and language, with fair-play rules for everyone.</span></button></li>
+            <li><button role="tab" data-k="posts" data-ch="announcements" aria-selected="false" tabindex="-1" aria-controls="pane-posts">
+              <span class="fname">Posts</span><span class="fbot">Sailor</span><span class="fdesc">A short form and a private preview, then Send. For rules, events and announcements.</span></button></li>
+            <li><button role="tab" data-k="replies" data-ch="general" aria-selected="false" tabindex="-1" aria-controls="pane-replies">
+              <span class="fname">Automatic replies</span><span class="fbot">Sailor</span><span class="fdesc">Answer the same question once and never again. Matches whole words, so it doesn't fire by accident.</span></button></li>
+            <li><button role="tab" data-k="stars" data-ch="starboard" aria-selected="false" tabindex="-1" aria-controls="pane-stars">
+              <span class="fname">A starboard</span><span class="fbot">Sailor</span><span class="fdesc">The messages people loved, kept in one channel with a link back.</span></button></li>
+            <li><button role="tab" data-k="invites" data-ch="invites" aria-selected="false" tabindex="-1" aria-controls="pane-invites">
+              <span class="fname">Who brought whom</span><span class="fbot">Sailor Merchant</span><span class="fdesc">An invite leaderboard that counts your vanity link too, and graphs of chat activity.</span></button></li>
+            <li><button role="tab" data-k="giveaways" data-ch="giveaways" aria-selected="false" tabindex="-1" aria-controls="pane-giveaways">
+              <span class="fname">Giveaways</span><span class="fbot">Sailor</span><span class="fdesc">Entry requirements, extra entries for boosters, edits and rerolls.</span></button></li>
+            <li><button role="tab" data-k="mod" data-ch="general" aria-selected="false" tabindex="-1" aria-controls="pane-mod">
+              <span class="fname">Moderation</span><span class="fbot">Sailor</span><span class="fdesc">Ban, kick, timeout, purge, lock and warnings, with errors that say exactly what's missing.</span></button></li>
+          </ul>
+          <p class="muted" style="margin-top:22px">Plus sticky notes, welcome cards, polls, reminders, AFK and the server and member lookups. <a href="commands.html">All 83 commands</a></p>
+        </div>
+        <div class="window" aria-live="polite">
+          <div class="frame">
+            <div class="bar"><span class="hash">#</span><b id="win-channel">roles</b></div>
+            <div class="panes">
+              <div class="pane on" id="pane-roles" data-k="roles" role="tabpanel"><div class="dc bare" aria-label="Example: a button role panel and Sailor's private reply"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>Today at 21:04</time></div>
   <div class="dc-card"><h4>Pick a colour</h4><div class="sub">one role from this panel at a time</div>
     <div class="btns"><span class="b">🌸 Pink</span><span class="b on">🌙 Lavender</span><span class="b">⭐ Moon</span><span class="b">🌊 Sea</span></div></div></div></div>
   <div class="msg" style="margin-top:14px"><span></span><div><div class="dc-card good"><div>✓ you now have <span class="mention">@Lavender</span> instead of <span class="mention">@Pink</span></div></div>
     <div class="eph">Only you can see this</div></div></div>
-</div><div class="dc float late" aria-label="Example: a partner ad from Sailor Merchant"><div class="msg"><img class="pfp" src="assets/img/merchant-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor Merchant</b><span class="app">APP</span><time>21:06</time></div>
-  <div class="dc-card"><div class="sub">partner ad · ~320 members</div><h4 style="margin-top:4px">Moon Club · cozy nights</h4>
-  <div class="btns"><span class="b green">Join</span><span class="b">Report</span></div></div></div></div></div></div></div>
-      </div>
-    </section>
-
-    <section id="family" style="padding-top:40px">
-      <div class="wrap">
-        <div class="section-head reveal"><span class="tag">The family</span><h2>Four bots, <em>one crew.</em></h2>
-          <p>Each Sailor bot has one job and only the permissions that job needs. None of them is the main one: pick the jobs your server needs.</p></div>
-        <div class="family">
-        <article class="card bot reveal" id="bot-sailor">
-          <div class="top"><img src="assets/img/sailor-pfp-128.webp" width="52" height="52" alt=""><span class="status live">Live</span></div>
-          <span class="job">Everyday utility</span>
-          <h3>Sailor</h3>
-          <p>The calm, everyday bot: moderation, roles, logs, giveaways and the small things a server reaches for.</p>
-          <ul><li>Moderation with warnings</li><li>Button roles and a starboard</li><li>Logs that say who did it</li><li>Giveaways, polls, reminders</li></ul>
-          <a class="more" href="sailor.html">Meet Sailor &rarr;</a>
-        </article>
-        <article class="card bot reveal" id="bot-merchant">
-          <div class="top"><img src="assets/img/merchant-pfp-128.webp" width="52" height="52" alt=""><span class="status live">Live</span></div>
-          <span class="job">Growth</span>
-          <h3>Sailor Merchant</h3>
-          <p>Grows your server: trades ads with servers like yours, keeps your invite link alive, and shows what it brings in.</p>
-          <ul><li>A fair partner network</li><li>Self-renewing invite links</li><li>Invite leaderboard</li><li>Chat activity graphs</li></ul>
-          <a class="more" href="merchant.html">Meet Sailor Merchant &rarr;</a>
-        </article>
-        <article class="card bot reveal" id="bot-security">
-          <div class="top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7.5-3.6 7.5-9.5V5.4L12 2.5 4.5 5.4V12c0 5.9 7.5 9.5 7.5 9.5z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><span class="status">Coming later</span></div>
-          <span class="job">Protection</span>
-          <h3>Sailor Security</h3>
-          <p>Stops raids and nukes, then puts back what was deleted.</p>
-          <ul><li>Anti-nuke that restores</li><li>Paused invites during raids</li><li>Scam and hacked-account checks</li><li>A server check-up</li></ul>
-          <a class="more" href="roadmap.html#security">See the plan &rarr;</a>
-        </article>
-        <article class="card bot reveal" id="bot-music">
-          <div class="top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="status">Coming later</span></div>
-          <span class="job">Music</span>
-          <h3>Sailor Music</h3>
-          <p>Music and radio for your voice channels.</p>
-          <ul><li>24/7 internet radio</li><li>SoundCloud and audio links</li><li>Queue, skip, loop</li></ul>
-          <a class="more" href="roadmap.html#music">See the plan &rarr;</a>
-        </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head reveal"><span class="tag">What they do</span><h2>Fewer commands. <em>Each one finished.</em></h2>
-          <p>Every feature does one job well, answers in one tidy message, and keeps personal replies visible only to you. Each card says which bot it belongs to.</p></div>
-        <div class="bento">
-<article class="card tile wide reveal"><div class="stage"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/merchant-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor Merchant</b><span class="app">APP</span><time>21:04</time></div><div class="dc-card"><div class="sub">partner ad · ~320 members</div>
-  <h4 style="margin-top:4px">Moon Club · cozy nights, big movie energy</h4><div>Late-night voice chats, movie nights and zero drama.</div>
-  <div class="btns"><span class="b green">Join</span><span class="b">Report</span></div></div></div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor Merchant</span><h3>Partner ads that match</h3><p>Trade ads with servers like yours, by size, topic and language. Fair-play rules keep everyone honest. <code>/partner panel</code></p></div></article>
-<article class="card tile wide reveal"><div class="stage"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/merchant-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor Merchant</b><span class="app">APP</span><time>20:30</time></div><div class="dc-card moon"><h4>invite leaderboard</h4>
-  <div>1. <span class="mention">@Sam</span> · 48 joins</div><div>2. <span class="mention">@Mia</span> · 31 joins</div><div>3. vanity link · 27 joins</div>
-  <div class="sub" style="margin-top:6px">this week · 106 new members</div></div></div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor Merchant</span><h3>Who brings people in</h3><p>An invite leaderboard, including your vanity link, and chat activity graphs. <code>;invites</code></p></div></article>
-<article class="card tile wide reveal"><div class="stage"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:12</time></div><div class="dc-card bad"><h4>timed out</h4>
+</div></div>
+              <div class="pane" id="pane-logs" data-k="logs" role="tabpanel"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:12</time></div><div class="dc-card bad"><h4>timed out</h4>
   <div><span class="mention">@Sam</span> for 10 minutes · by <span class="mention">@Alex</span></div><div class="sub">reason: spamming invites</div></div>
-  <div class="dc-card good"><h4>joined</h4><div><span class="mention">@Mia</span> · member #1,204</div><div class="sub">account made 3 days ago ⚠</div></div></div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor</span><h3>Logs that say who</h3><p>Joins, leaves, bans, timeouts and role changes, each with the moderator and the reason. Never what people write. <code>;logs set</code></p></div></article>
-<article class="card tile wide reveal"><div class="stage"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>19:40</time></div><div class="sub" style="color:var(--dc-muted);font-size:.78rem">preview · this is how it will look in #announcements</div>
+  <div class="dc-card good"><h4>joined</h4><div><span class="mention">@Mia</span> · member #1,204</div><div class="sub">account made 3 days ago ⚠</div></div></div></div></div></div>
+              <div class="pane" id="pane-partners" data-k="partners" role="tabpanel"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/merchant-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor Merchant</b><span class="app">APP</span><time>21:04</time></div><div class="dc-card"><div class="sub">partner ad · ~320 members</div>
+  <h4 style="margin-top:4px">Moon Club · cozy nights, big movie energy</h4><div>Late-night voice chats, movie nights and zero drama.</div>
+  <div class="btns"><span class="b green">Join</span><span class="b">Report</span></div></div></div></div></div></div>
+              <div class="pane" id="pane-posts" data-k="posts" role="tabpanel"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>19:40</time></div><div class="sub" style="color:var(--dc-muted);font-size:.78rem">preview · this is how it will look in #announcements</div>
   <div class="dc-card pink"><h4>Movie night is back 🍿</h4><div>Friday 9 pm in the cinema voice channel. Bring snacks, vote for the film below.</div></div>
   <div class="btns"><span class="b green">Send</span><span class="b">Edit</span><span class="b">Cancel</span></div>
-  <div class="eph">Only you can see this</div></div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor</span><h3>Posts without the fuss</h3><p>A short form, a private preview, then Send. Rules, announcements, events. <code>;embed</code></p></div></article>
-<article class="card tile  reveal"><div class="stage"><div class="dc bare"><div class="msg"><span class="pfp u2">M</span><div><div class="who"><b>Mia</b><time>21:15</time></div>where are the rules?</div></div><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:15</time></div>Hi <span class="mention">@Mia</span>, the rules are in <span class="mention">#rules</span> ☾</div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor</span><h3>Replies on their own</h3><p>Answer the same question once, forever. Whole-word matching, so “hi” never fires on “this”. <code>;ar add</code></p></div></article>
-<article class="card tile  reveal"><div class="stage"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>20:58</time></div><div class="dc-card moon"><div class="sub">Sam in #photos</div>
+  <div class="eph">Only you can see this</div></div></div></div></div>
+              <div class="pane" id="pane-replies" data-k="replies" role="tabpanel"><div class="dc bare"><div class="msg"><span class="pfp u2">M</span><div><div class="who"><b>Mia</b><time>21:15</time></div>where are the rules?</div></div><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:15</time></div>Hi <span class="mention">@Mia</span>, the rules are in <span class="mention">#rules</span> ☾</div></div></div></div>
+              <div class="pane" id="pane-stars" data-k="stars" role="tabpanel"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>20:58</time></div><div class="dc-card moon"><div class="sub">Sam in #photos</div>
   <div style="margin:4px 0 0">what a sunset tonight 🌅</div><div class="sub" style="margin-top:8px">⭐ 7</div>
-  <div class="btns"><span class="b">Jump to message</span></div></div></div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor</span><h3>A starboard</h3><p>The best messages, kept in one channel with a link back. The count stays current. <code>;starboard set</code></p></div></article>
-<article class="card tile  reveal"><div class="stage"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>18:02</time></div><div class="dc-card"><h4>🎉 Nitro Classic</h4>
+  <div class="btns"><span class="b">Jump to message</span></div></div></div></div></div></div>
+              <div class="pane" id="pane-invites" data-k="invites" role="tabpanel"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/merchant-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor Merchant</b><span class="app">APP</span><time>20:30</time></div><div class="dc-card moon"><h4>invite leaderboard</h4>
+  <div>1. <span class="mention">@Sam</span> · 48 joins</div><div>2. <span class="mention">@Mia</span> · 31 joins</div><div>3. vanity link · 27 joins</div>
+  <div class="sub" style="margin-top:6px">this week · 106 new members</div></div></div></div></div></div>
+              <div class="pane" id="pane-giveaways" data-k="giveaways" role="tabpanel"><div class="dc bare"><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>18:02</time></div><div class="dc-card"><h4>🎉 Nitro Classic</h4>
   <div>2 winners · ends <b>in 2 days</b></div><div class="sub">needs 50 messages · boosters get 3 entries</div>
-  <div class="btns"><span class="b primary">Enter 🎉 · 48</span></div></div></div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor</span><h3>Giveaways, done right</h3><p>Requirements, booster bonus entries, edit and reroll. <code>;gw</code></p></div></article>
-<article class="card tile wide reveal"><div class="stage"><div class="dc bare"><div class="msg"><span class="pfp u1">A</span><div><div class="who"><b>Alex</b><time>21:20</time></div><code>;warn @Sam no invite links please</code></div></div><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:20</time></div><div class="dc-card good">✓ warned <span class="mention">@Sam</span> · that's their 2nd warning</div></div></div></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor</span><h3>Moderation that explains</h3><p>Ban, kick, timeout, purge, lock, warnings. Clear errors that say what's missing. <code>;help moderation</code></p></div></article>
-<article class="card tile wide reveal"><div class="stage"><div class="chips"><span class="chip">sticky notes</span><span class="chip">welcome cards</span><span class="chip">polls</span><span class="chip">reminders</span><span class="chip">AFK</span><span class="chip">server info</span><span class="chip">user info</span><span class="chip">avatars and banners</span><span class="chip">emoji steal</span><span class="chip">slowmode</span><span class="chip">first message</span><span class="chip">invite lookup</span></div></div><div class="words"><span class="tag" style="margin-bottom:6px">Sailor</span><h3>And the small things</h3><p>Everything a server reaches for every day, each with an example in <code>;help</code>. <a href="commands.html">Every command</a></p></div></article>
-<article class="card tile full reveal"><div class="stage"><div class="chips"><span class="chip">anti-nuke that restores</span><span class="chip">paused invites in raids</span><span class="chip">scam links</span><span class="chip">hacked accounts</span><span class="chip">24/7 radio</span><span class="chip">SoundCloud</span><span class="chip">queue and loop</span></div></div><div class="words"><span class="tag" style="margin-bottom:6px">On the way</span><h3>Coming later</h3><p>Sailor Security and Sailor Music. <a href="roadmap.html">See the plan</a></p></div></article>
+  <div class="btns"><span class="b primary">Enter 🎉 · 48</span></div></div></div></div></div></div>
+              <div class="pane" id="pane-mod" data-k="mod" role="tabpanel"><div class="dc bare"><div class="msg"><span class="pfp u1">A</span><div><div class="who"><b>Alex</b><time>21:20</time></div><code>;warn @Sam no invite links please</code></div></div><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:20</time></div><div class="dc-card good">✓ warned <span class="mention">@Sam</span> · that's their 2nd warning</div></div></div></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="together">
       <div class="wrap split">
-        <div class="reveal">
-          <span class="tag">Built to share a server</span>
-          <h2>One prefix. One help. <em>Never two replies.</em></h2>
-          <p class="lead">The most common complaint about Discord bots is that they clash. The Sailor bots know about each other, so adding a second one never doubles anything.</p>
-          <ul class="points">
-            <li><span class="n">01</span><div><b>One answer</b>Shared commands like <code>;ping</code> or <code>;serverinfo</code> are answered by exactly one bot, and the <code>/</code> menu shows each command once.</div></li>
-            <li><span class="n">02</span><div><b>One prefix</b>Change it with any Sailor bot and every Sailor bot in your server follows.</div></li>
-            <li><span class="n">03</span><div><b>One help</b><code>;help</code> lists the commands of every Sailor bot you have, as if they were one bot.</div></li>
+        <div>
+          <h2>Two bots, one answer</h2>
+          <p class="lead">Most servers run bots that clash. The Sailor bots know about each other, so adding another never doubles anything.</p>
+          <ul class="quiet-list">
+            <li><b>Shared commands answer once.</b> <code>;ping</code> or <code>;serverinfo</code> get one reply, and the <code>/</code> menu lists each command once.</li>
+            <li><b>The prefix is shared.</b> Change it with any of them and the rest follow.</li>
+            <li><b>Help is shared.</b> <code>;help</code> shows every Sailor bot you have, as if they were one.</li>
           </ul>
         </div>
-        <div class="reveal"><div class="dc" aria-label="Two Sailor bots in one server, and only one answers"><div class="msg"><span class="pfp u2">M</span><div><div class="who"><b>Mia</b><time>21:30</time></div><code>;ping</code></div></div><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:30</time></div><div class="dc-card"><h4>☾ the Sailor bots here</h4>
+        <div><div class="dc" aria-label="Two Sailor bots in one server, and only one answers"><div class="msg"><span class="pfp u2">M</span><div><div class="who"><b>Mia</b><time>21:30</time></div><code>;ping</code></div></div><div class="msg"><img class="pfp" src="assets/img/sailor-pfp-128.webp" width="38" height="38" alt=""><div><div class="who"><b class="lav">Sailor</b><span class="app">APP</span><time>21:30</time></div><div class="dc-card"><h4>☾ the Sailor bots here</h4>
   <div>Sailor · 41 ms · answering the basics</div><div>Sailor Merchant · 44 ms · partners and invites</div>
   <div class="sub" style="margin-top:6px">one prefix, one help, one reply</div></div></div></div><div class="typing" style="margin:12px 0 0 50px">Sailor Merchant stays quiet ✓</div></div></div>
       </div>
     </section>
 
-    <section id="speed">
-      <div class="wrap split">
-        <div class="reveal">
-          <span class="tag">Speed</span>
-          <h2>Quick, <em>and honest about it.</em></h2>
-          <p class="lead">The bots' own work takes under a millisecond. Almost all the time you wait is the trip to Discord and back, so that's what we watch.</p>
-          <p class="muted">Every command is timed from your message to the reply, using Discord's own clock. Each week the slowest commands, anything that failed and anything people find confusing are reviewed and fixed.</p>
-        </div>
-        <div class="card reveal">
-          <div class="meter" aria-label="Where the time goes in a typical command">
-            <div class="row"><span>Your message reaches Sailor</span><span class="bar"><span class="dim" style="width:42%"></span></span><span class="ms">network</span></div>
-            <div class="row"><span>Sailor works it out</span><span class="bar"><span style="width:2%"></span></span><span class="ms">&lt; 1 ms</span></div>
-            <div class="row"><span>The reply reaches you</span><span class="bar"><span class="dim" style="width:48%"></span></span><span class="ms">network</span></div>
-          </div>
-          <p class="muted" style="margin:18px 0 0;font-size:.88rem">The bots run next to Discord's servers in the US East, and keeps no message cache it doesn't need.</p>
-        </div>
+    <section id="never">
+      <div class="wrap">
+        <div class="section-head"><h2>What they won't do</h2></div>
+        <ul class="never">
+          <li><s>Ask for Administrator</s><p>Each bot asks only for what its job needs, and you can read the list before you add it.</p></li>
+          <li><s>Keep what people write</s><p>No message logs and no snipe. Logs say who did what, never the words.</p></li>
+          <li><s>Message your members</s><p>Everything happens in your channels. Personal replies are visible only to the person who asked.</p></li>
+          <li><s>Lock the basics behind a paywall</s><p>Everything here is free, and there's nothing to unlock.</p></li>
+          <li><s>Sell reach</s><p>In Merchant's partner network nobody can pay to be shown more.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section id="never">
+    <section id="speed">
       <div class="wrap">
-        <div class="section-head center reveal"><span class="tag">Promises</span><h2>What the Sailor bots <em>never</em> do.</h2></div>
-        <div class="never reveal">
-          <div><h3>Ask for Administrator</h3><p>Each bot asks only for the permissions its job needs. You can read the list before you add it.</p></div>
-          <div><h3>Keep what people write</h3><p>No message logs, no snipe. Logs say who did what, never the words. Counts, not content.</p></div>
-          <div><h3>DM your members</h3><p>Everything happens in your channels. Personal replies are shown only to the person who asked.</p></div>
-          <div><h3>Paywall the basics</h3><p>Everything on this site is free. There's nothing to unlock.</p></div>
-          <div><h3>Sell reach</h3><p>In Merchant's partner network nobody can pay to be shown more. Bumps are free and equal.</p></div>
-          <div><h3>Spam your chat</h3><p>One tidy message per action, no pings, sticky notes that wait for a quiet moment.</p></div>
+        <div class="section-head">
+          <h2>Quick, and honest about it</h2>
+          <p>The bots' own work takes under a millisecond. Nearly all the time you wait is the trip to Discord and back, so that's what gets measured: every command is timed from your message to the reply, and the slow ones are fixed each week.</p>
         </div>
+        <div class="tide-line" aria-hidden="true">
+          <svg viewBox="0 0 1000 90" preserveAspectRatio="none">
+            <path d="M0 60 C 120 20, 260 20, 420 52 S 470 58, 480 45 S 520 40, 540 52 C 700 84, 860 30, 1000 44" fill="none" stroke="#8f84c4" stroke-width="1.5" stroke-dasharray="4 7"/>
+            <circle cx="480" cy="45" r="7" fill="#ffe9a8"/><circle cx="480" cy="45" r="20" fill="rgba(255,233,168,.15)"/>
+          </svg>
+        </div>
+        <div class="tide-legend"><span>your message travels to Discord, then to the bot</span><span><b>the bot's part: under 1 ms</b></span><span>the reply travels back to you</span></div>
       </div>
     </section>
 
     <section id="faq">
       <div class="wrap faq">
-        <div class="section-head reveal"><span class="tag">Questions</span><h2>Common questions</h2></div>
+        <div class="section-head"><h2>Questions</h2></div>
         <details><summary>Is it free?</summary><p>Yes, all of it. There's no premium tier.</p></details>
         <details><summary>Which bot should I add?</summary><p>Whichever jobs your server needs. Sailor for everyday moderation and tools, Sailor Merchant to grow with partner ads and invite tracking, or both. They work alone or together.</p></details>
-        <details><summary>Will two Sailor bots answer the same command?</summary><p>No. When several Sailor bots share a server, exactly one answers each shared command, and the <code>/</code> menu lists it once. If that bot goes offline, the next one takes over within a few minutes.</p></details>
+        <details><summary>Will two of them answer the same command?</summary><p>No. Exactly one answers each shared command, and the <code>/</code> menu lists it once. If that bot goes offline, another takes over within a few minutes.</p></details>
         <details><summary>What's the prefix?</summary><p><code>;</code> by default. Change it with <code>;prefix set</code> and every Sailor bot in your server uses the new one. Slash commands always work, and mentioning a bot always reaches that bot.</p></details>
         <details><summary>Why does logging need View Audit Log?</summary><p>That's how Sailor can say who banned, kicked or timed someone out, and why. Without it, logs still show joins and leaves.</p></details>
-        <details><summary>Who makes the Sailor bots?</summary><p>An independent project, not affiliated with Discord. Ideas and questions are welcome in the <a href="https://discord.gg/6nhC9VEpPJ">support server</a>.</p></details>
+        <details><summary>Who makes them?</summary><p>An independent project, not affiliated with Discord. Ideas and questions are welcome in the <a href="https://discord.gg/6nhC9VEpPJ">support server</a>.</p></details>
       </div>
     </section>
 
-    <section class="final">
+    <section class="landfall">
       <div class="wrap">
-        <div class="card reveal">
-          <h2>Pick your crew. <em>Smooth sailing.</em></h2>
-          <p>Add the bots your server needs, type <code>;help</code>, and you're set.</p>
-          <div class="cta"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1580092483399065692&amp;permissions=1375866055894&amp;scope=bot%20applications.commands">Add Sailor · everyday</a><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1397093516198412308&amp;permissions=84993&amp;scope=bot%20applications.commands">Add Sailor Merchant · growth</a><a class="btn btn-ghost" href="https://discord.gg/6nhC9VEpPJ">Support server</a></div>
-        </div>
+        <div class="setting" aria-hidden="true"><span class="orb"></span><span class="line"></span><span class="reflect"></span></div>
+        <h2>Smooth sailing.</h2>
+        <p>Add the bots your server needs and type <code>;help</code>. That's the whole setup.</p>
+        <div class="cta"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1580092483399065692&amp;permissions=1375866055894&amp;scope=bot%20applications.commands">Add Sailor</a><a class="btn btn-ghost" href="https://discord.com/oauth2/authorize?client_id=1397093516198412308&amp;permissions=84993&amp;scope=bot%20applications.commands">Add Sailor Merchant</a><a class="btn btn-ghost" href="https://discord.gg/6nhC9VEpPJ">Ask in the support server</a></div>
       </div>
     </section>
   </main>
+  <script src="assets/js/sea.js"></script>
   <footer class="site">
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
-          <a class="brand" href="index.html"><img src="assets/img/mark.svg" width="36" height="36" alt=""> <span>Sailor <span class="muted" style="font-weight:500">bots</span></span></a>
+          <a class="brand" href="index.html"><img src="assets/img/mark.svg" width="36" height="36" alt=""> <span>Sailor <span class="muted">bots</span></span></a>
           <p>A small family of calm Discord bots. One prefix, one help, never two replies. Smooth sailing. ☾</p>
         </div>
         <div><h4>Bots</h4><ul>

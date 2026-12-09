@@ -2,7 +2,7 @@
 
 Live at **https://usesailor.vercel.app**.
 
-The website for the Sailor family of Discord bots (Sailor, Sailor Merchant, and later Sailor Security and Sailor Music). Plain HTML, CSS and a tiny bit of JavaScript: no dependencies, no trackers. The look: calm night surfaces, one lavender accent, and Discord messages as the illustrations.
+The website for the Sailor family of Discord bots (Sailor, Sailor Merchant, and later Sailor Security and Sailor Music). Plain HTML, CSS and a little JavaScript: no dependencies, no trackers, fonts hosted with the site (Fraunces and Hanken Grotesk, both SIL Open Font License). The look is a night voyage: a live canvas sea and moon on the home page (assets/js/sea.js), cool sea blues, lavender for the brand, and moon gold as the one warm light.
 
 ```
 build.py        builds every page (run: python3 build.py)

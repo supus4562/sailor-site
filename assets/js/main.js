@@ -1,4 +1,4 @@
-// Tiny helpers: mobile menu, gentle reveal on scroll, and the command search. No tracking, no external requests.
+// Tiny helpers: mobile menu, the solid header, the feature switcher and the command search. No tracking, no external requests.
 (function () {
   var btn = document.querySelector(".menu-btn");
   var list = document.getElementById("nav-list");
@@ -12,14 +12,32 @@
     });
   }
 
-  var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el) { seen.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
+  // the header turns solid once you've scrolled off the sea (and is solid from the start on other pages)
+  var head = document.querySelector("header.site");
+  if (head) {
+    var sea = document.querySelector(".voyage");
+    var solid = function () { head.classList.toggle("solid", !sea || window.scrollY > 40); };
+    solid();
+    window.addEventListener("scroll", solid, { passive: true });
+  }
+
+  // "watch them work": pick a feature, the Discord window shows it
+  var tabs = document.querySelectorAll(".features button");
+  if (tabs.length) {
+    var show = function (btn) {
+      var key = btn.getAttribute("data-k");
+      tabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); b.tabIndex = b === btn ? 0 : -1; });
+      document.querySelectorAll(".window .pane").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-k") === key); });
+      var label = document.getElementById("win-channel");
+      if (label) label.textContent = btn.getAttribute("data-ch");
+    };
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () { show(b); });
+      b.addEventListener("keydown", function (e) {
+        var j = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : -1;
+        if (j >= 0 && j < tabs.length) { e.preventDefault(); tabs[j].focus(); show(tabs[j]); }
+      });
+    });
   }
 
   var search = document.getElementById("cmd-search");
