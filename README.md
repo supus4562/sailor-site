@@ -2,20 +2,21 @@
 
 Live at **https://usesailor.vercel.app**.
 
-The website for Sailor Leagues, a family of Discord bots. Art: Sailor's official avatar and banner, plus a public-domain (CC0) moon engraving. Credits are in the page footer. Plain HTML, CSS and a tiny bit of JavaScript: no dependencies, no trackers.
+The website for the Sailor family of Discord bots (Sailor, Sailor Merchant, and later Sailor Security and Sailor Music). Plain HTML, CSS and a tiny bit of JavaScript: no dependencies, no trackers. The look: calm night surfaces, one lavender accent, and Discord messages as the illustrations.
 
 ```
-build.py       builds every page (run: python3 build.py)
-index.html     home: the Sailor bots, why they're separate, FAQ
-sailor.html    the Sailor partnerships bot
-roadmap.html   Sailor General, Security, Socials and Radio (coming soon)
-docs.html …    documentation pages (content lives in build.py)
-privacy.html   privacy policy (edit the file; build.py only refreshes its header and footer)
-terms.html     terms of service (same)
-404.html       page not found
-assets/        css, js and images
-assets/brand/  the Sailor Leagues logo: seal (1024/512/256/96), Discord icon, lockup
-.nojekyll      tells GitHub Pages to serve the files as they are
+build.py        builds every page (run: python3 build.py)
+index.html      home: what Sailor does, the family, speed, promises, FAQ
+sailor.html     Sailor, the everyday bot
+merchant.html   Sailor Merchant, the growth bot
+commands.html   every command, read from ../sailor-core/sailor_core/catalog.py at build time
+roadmap.html    what's next for each bot
+docs.html …     Sailor Merchant docs (content lives in build.py)
+privacy.html    privacy policy (edit the file; build.py only refreshes its header and footer)
+terms.html      terms of service (same)
+404.html        page not found
+tools.html, hosting.html   moved pages that forward visitors on
+assets/         css, js and images (bot avatars: assets/img/*-pfp*.webp)
 ```
 
 Edit `build.py`, then run `python3 build.py` to regenerate the pages.

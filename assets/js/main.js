@@ -1,4 +1,4 @@
-// Tiny helpers: mobile menu and copy-to-clipboard command chips. No tracking, no external requests.
+// Tiny helpers: mobile menu, gentle reveal on scroll, and the command search. No tracking, no external requests.
 (function () {
   var btn = document.querySelector(".menu-btn");
   var list = document.getElementById("nav-list");
@@ -12,20 +12,45 @@
     });
   }
 
-  document.querySelectorAll("button.copy").forEach(function (el) {
-    el.addEventListener("click", function () {
-      var text = el.getAttribute("data-copy") || el.textContent;
-      var done = function () {
-        var old = el.textContent;
-        el.classList.add("done");
-        el.textContent = "copied";
-        setTimeout(function () { el.classList.remove("done"); el.textContent = old; }, 1100);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      }
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { seen.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  var search = document.getElementById("cmd-search");
+  if (search) {
+    var filters = document.querySelectorAll(".filter");
+    var bot = "all";
+    var run = function () {
+      var q = search.value.trim().toLowerCase();
+      var any = false;
+      document.querySelectorAll(".cat").forEach(function (cat) {
+        var shown = 0;
+        var botOk = bot === "all" || cat.getAttribute("data-bot") === bot;
+        cat.querySelectorAll(".cmd").forEach(function (row) {
+          var ok = botOk && (!q || row.getAttribute("data-s").indexOf(q) !== -1);
+          row.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        });
+        cat.style.display = shown ? "" : "none";
+        if (shown) any = true;
+      });
+      document.getElementById("cmd-empty").style.display = any ? "none" : "block";
+    };
+    search.addEventListener("input", run);
+    filters.forEach(function (f) {
+      f.addEventListener("click", function () {
+        bot = f.getAttribute("data-f");
+        filters.forEach(function (g) { g.setAttribute("aria-pressed", g === f ? "true" : "false"); });
+        run();
+      });
     });
-  });
+  }
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

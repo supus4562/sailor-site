@@ -3,154 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commands · Sailor docs · Sailor Leagues</title>
-  <meta name="description" content="Every command, your server's prefix, and /help.">
-  <meta name="theme-color" content="#0e0d13">
+  <title>Commands · Sailor</title>
+  <meta name="description" content="All 83 commands of the Sailor bots, with examples and who can use them.">
+  <meta name="theme-color" content="#0b0912">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Commands · Sailor docs · Sailor Leagues">
-  <meta property="og:description" content="Every command, your server's prefix, and /help.">
+  <meta property="og:title" content="Commands · Sailor">
+  <meta property="og:description" content="All 83 commands of the Sailor bots, with examples and who can use them.">
   <meta property="og:image" content="https://usesailor.vercel.app/assets/img/og.png">
   <meta property="og:url" content="https://usesailor.vercel.app/commands.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/brand/sailor-leagues-logo-256.png">
+  <link rel="apple-touch-icon" href="assets/img/sailor-pfp-128.webp">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
-    <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Sailor Leagues home"><img src="assets/img/seal-96.webp" width="36" height="36" alt=""> <span>Sailor <em>Leagues</em></span></a>
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="Sailor home"><img src="assets/img/sailor-pfp-128.webp" width="30" height="30" alt=""> <span>Sailor</span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <nav aria-label="Main">
         <ul id="nav-list">
-          <li><a href="index.html#bots">Bots</a></li>
-          <li><a href="sailor.html">Sailor</a></li>
+          <li><a href="index.html#family">Bots</a></li>
+          <li><a href="commands.html" aria-current="page">Commands</a></li>
+          <li><a href="docs.html">Docs</a></li>
           <li><a href="roadmap.html">Roadmap</a></li>
-          <li><a href="docs.html" aria-current="page">Docs</a></li>
           <li><a href="https://discord.gg/6nhC9VEpPJ">Support</a></li>
-          <li><a class="btn btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1397093516198412308&amp;permissions=84993&amp;scope=bot%20applications.commands">Add Sailor</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1580092483399065692&amp;permissions=1375866055894&amp;scope=bot%20applications.commands">Add Sailor</a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main id="main">
-    <div class="wrap docs-layout">
-      <aside class="docs-side" aria-label="Documentation">
-        <p class="docs-label">Sailor docs</p>
-        <ul>
-          <li><a href="docs.html">Overview</a></li>
-          <li><a href="getting-started.html">Getting started</a></li>
-          <li><a href="your-ad.html">Your ad</a></li>
-          <li><a href="customize.html">Customize</a></li>
-          <li><a href="matching.html">Matching and filters</a></li>
-          <li><a href="ranking.html">How ads are ranked</a></li>
-          <li><a href="frequency.html">Frequency and tidy channel</a></li>
-          <li><a href="stats.html">Stats, graphs and weekly updates</a></li>
-          <li><a href="invites.html">Invite leaderboard</a></li>
-          <li><a href="boosts.html">Bump and partner of the week</a></li>
-          <li><a href="tools.html">Tools, giveaways and welcome</a></li>
-          <li><a href="commands.html" class="on">Commands</a></li>
-          <li><a href="safety.html">Rules and safety</a></li>
-          <li><a href="hosting.html">Run your own Sailor</a></li>
-        </ul>
-      </aside>
-      <article class="doc">
-        <h1>Commands</h1>
-
-<p class="lead">Every command works two ways: as a slash command (<code>/partner stats</code>) and with the text prefix (<code>;partner stats</code>). The prefix is <code>;</code> unless your server changed it. This page uses <code>;</code>.</p>
-<div class="table-scroll"><table class="cmds">
-<thead><tr><th>Slash</th><th>Prefix</th><th>What it does</th></tr></thead>
-<tbody>
-<tr class="group-row"><td colspan="3">Set up</td></tr>
-<tr><td>/partner panel</td><td>;partner</td><td>Open your settings panel (Manage Server)</td></tr>
-<tr><td>/partner guide</td><td>;partner guide</td><td>How the network works, step by step</td></tr>
-<tr><td>/partner link</td><td>;partner link</td><td>See your partner link, or make a fresh one</td></tr>
-<tr><td>/partner bump</td><td>;partner bump</td><td>Double your ad's odds for 6 hours (free, every 12 hours)</td></tr>
-<tr class="group-row"><td colspan="3">Your results</td></tr>
-<tr><td>/partner stats</td><td>;partner stats</td><td>Reach and a graph</td></tr>
-<tr><td>/partner top</td><td>;partner top</td><td>The network ranking board</td></tr>
-<tr class="group-row"><td colspan="3">Control</td></tr>
-<tr><td>/partner block</td><td>;partner block</td><td>Never show a server's ads here, and never show yours there</td></tr>
-<tr><td>/partner unblock</td><td>;partner unblock</td><td>Allow a blocked server again</td></tr>
-<tr><td>/partner leave</td><td>;partner leave</td><td>Leave the network and delete your ad</td></tr>
-<tr class="group-row"><td colspan="3">Invites</td></tr>
-<tr><td>/invites</td><td>;invites</td><td>Leaderboard, or add a member to see one person</td></tr>
-<tr class="group-row"><td colspan="3">Tools</td></tr>
-<tr><td>/serverinfo</td><td>;serverinfo</td><td>Facts about this server</td></tr>
-<tr><td>/userinfo</td><td>;userinfo @someone</td><td>Facts about a member (or you)</td></tr>
-<tr><td>/avatar</td><td>;avatar @someone</td><td>Someone's avatar in full size, with download links</td></tr>
-<tr><td>/poll</td><td>;poll "question" "a | b | c"</td><td>A Discord poll with 2 to 10 answers, open 1 to 168 hours</td></tr>
-<tr><td>/remind me</td><td>;remind 10m drink water</td><td>A reminder in this channel. Also <code>/remind list</code> and <code>/remind cancel</code></td></tr>
-<tr><td>/activity show</td><td>;activity @someone</td><td>Messages for the whole server (top chatters, graph) or one member</td></tr>
-<tr><td>/activity tracking</td><td>;activity tracking off</td><td>Turn message counting on or off (Manage Server)</td></tr>
-<tr class="group-row"><td colspan="3">Giveaways</td></tr>
-<tr><td>/giveaway start</td><td>;gw Nitro duration: 1d messages: 50</td><td>Start a giveaway, with optional requirements (Manage Server)</td></tr>
-<tr><td>/giveaway edit</td><td>;gw edit 12 ends_in: 2h winners: 3</td><td>Change a running giveaway's prize, time, winners or requirements</td></tr>
-<tr><td>/giveaway end</td><td>;gw end 12</td><td>End it now and pick the winners</td></tr>
-<tr><td>/giveaway reroll</td><td>;gw reroll 12</td><td>Pick new winners for an ended giveaway</td></tr>
-<tr><td>/giveaway cancel</td><td>;gw cancel 12</td><td>Cancel without picking anyone</td></tr>
-<tr><td>/giveaway list</td><td>;gw list</td><td>Giveaways running in this server</td></tr>
-<tr class="group-row"><td colspan="3">Welcome</td></tr>
-<tr><td>/welcome set</td><td>;welcome set #channel</td><td>Turn on welcome cards in a channel (Manage Server)</td></tr>
-<tr><td>/welcome show</td><td>;welcome</td><td>See your welcome settings</td></tr>
-<tr><td>/welcome test</td><td>;welcome test</td><td>Send a sample welcome for yourself</td></tr>
-<tr><td>/welcome off</td><td>;welcome off</td><td>Turn welcome messages off</td></tr>
-<tr class="group-row"><td colspan="3">Settings</td></tr>
-<tr><td>/prefix show</td><td>;prefix</td><td>See this server's prefix</td></tr>
-<tr><td>/prefix set</td><td>;prefix set !</td><td>Change the prefix for this server, 1 to 5 characters with no spaces (Manage Server)</td></tr>
-<tr><td>/prefix reset</td><td>;prefix reset</td><td>Go back to the default <code>;</code> (Manage Server)</td></tr>
-<tr class="group-row"><td colspan="3">Sailor</td></tr>
-<tr><td>/help</td><td>;help</td><td>Everything Sailor can do, one topic per page. <code>;help giveaway</code> opens a topic, <code>;help partner stats</code> explains one command</td></tr>
-<tr><td>/ping</td><td>;ping</td><td>Check latency</td></tr>
-<tr><td>/about</td><td>;about</td><td>About Sailor</td></tr>
-<tr><td>/invite</td><td>;invite</td><td>Add Sailor to your own server</td></tr>
-<tr><td>/privacy</td><td>;privacy</td><td>What Sailor stores</td></tr>
-</tbody></table></div>
-<h2>Your own prefix</h2>
-<p>Each server can pick its own prefix. Someone with <b>Manage Server</b> runs <code>;prefix set !</code>, and from then on that server types <code>!help</code>, <code>!gw list</code> and so on. The old <code>;</code> stops working there, and other servers aren't affected. <code>!prefix reset</code> goes back to <code>;</code>.</p>
-<ul>
-  <li>A prefix is 1 to 5 characters with no spaces, like <code>!</code>, <code>?</code> or <code>s.</code>. It can't start with <code>/</code>, <code>@</code>, <code>#</code> or <code>&lt;</code>, because those clash with Discord itself.</li>
-  <li>Slash commands and mentioning the bot (<code>@Sailor help</code>) always work, whatever the prefix.</li>
-  <li>Forgot it? Mention <code>@Sailor</code> with nothing else and it replies with this server's prefix.</li>
-</ul>
-<h2>Using /help</h2>
-<p><code>/help</code> opens one topic at a time instead of one long list. Turn pages with <b>◂ Back</b> and <b>Next ▸</b>, or jump to a topic with the menu. The first page explains how to type commands, then each topic gets its own page:</p>
-<ol>
-  <li>Start here</li><li>Partners: how it works</li><li>Partners: commands</li><li>How matches are picked</li>
-  <li>Graphs and stats</li><li>Safety and NSFW</li><li>Giveaways: how they work</li><li>Giveaways: commands</li>
-  <li>Invites and activity</li><li>Welcome messages</li><li>Tools</li><li>Settings and Sailor</li>
-</ol>
-<p>Each command shows what it does, an example you can copy (with your server's prefix), and who can use it. In the examples, <code>&lt;prize&gt;</code> means you have to fill it in and <code>[user]</code> means you can leave it out. Don't type the brackets.</p>
-<ul>
-  <li><code>;help giveaway</code> or <code>;help partner</code> opens that topic's page.</li>
-  <li><code>;help partner stats</code> explains one command: its slash and prefix forms, an example, and other names for it.</li>
-  <li>Typing <code>;partner</code> on its own opens the settings panel.</li>
-  <li>Prefix commands rely on Discord's Message Content setting being enabled for the bot.</li>
-  <li><code>/help</code> only shows owner commands to the bot owner.</li>
-</ul>
-
-        <div class="doc-nav"><a class="prev" href="tools.html">&larr; Tools, giveaways and welcome</a><a class="next" href="safety.html">Rules and safety &rarr;</a></div>
-      </article>
-    </div>
+    <section class="hero" style="padding-bottom:40px">
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot"></span>83 commands</span>
+        <h1>Every command, <em>with an example.</em></h1>
+        <p class="lead">Each one works as a slash command and with the <code>;</code> prefix, as in the grey example under it. In Discord, <code>;help</code> shows the same list, and <code>;help ban</code> explains one.</p>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="cmd-tools">
+          <input id="cmd-search" type="search" placeholder="Search commands…" aria-label="Search commands" autocomplete="off">
+          <button class="filter" data-f="all" aria-pressed="true">All</button>
+          <button class="filter" data-f="general" aria-pressed="false">Sailor</button>
+          <button class="filter" data-f="merchant" aria-pressed="false">Merchant</button>
+          <button class="filter" data-f="family" aria-pressed="false">Every bot</button>
+        </div>
+        <p class="empty" id="cmd-empty">No command matches that. Try a shorter word.</p>
+        <div class="cat" id="information" data-bot="family">
+          <div class="cat-head"><h2>Information</h2><span class="by">Members, roles, channels and the server · every Sailor bot</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="serverinfo owner, age, members, channels, boosts and more. information"><span class="name">/serverinfo</span><span class="note">Owner, age, members, channels, boosts and more.<span class="ex">;serverinfo</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="userinfo account age, join date, roles and id. leave the member out for yourself. information"><span class="name">/userinfo</span><span class="note">Account age, join date, roles and ID. Leave the member out for yourself.<span class="ex">;userinfo @Sam</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="avatar someone's avatar in full size, with download links. information"><span class="name">/avatar</span><span class="note">Someone's avatar in full size, with download links.<span class="ex">;avatar @Sam</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="banner someone's profile banner in full size. information"><span class="name">/banner</span><span class="note">Someone's profile banner in full size.<span class="ex">;banner @Sam</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="servericon the server's icon and banner in full size. information"><span class="name">/servericon</span><span class="note">The server's icon and banner in full size.<span class="ex">;servericon</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="membercount how many members the server has, people and bots. information"><span class="name">/membercount</span><span class="note">How many members the server has, people and bots.<span class="ex">;membercount</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="roleinfo colour, position, members and key permissions of a role. information"><span class="name">/roleinfo</span><span class="note">Colour, position, members and key permissions of a role.<span class="ex">;roleinfo Moderator</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="inrole everyone who has a role. information"><span class="name">/inrole</span><span class="note">Everyone who has a role.<span class="ex">;inrole Moderator</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="boosters everyone boosting the server, longest first. information"><span class="name">/boosters</span><span class="note">Everyone boosting the server, longest first.<span class="ex">;boosters</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="channelinfo type, category, slowmode and age of a channel. information"><span class="name">/channelinfo</span><span class="note">Type, category, slowmode and age of a channel.<span class="ex">;channelinfo #general</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="firstmessage a link to the first message ever sent in a channel. information"><span class="name">/firstmessage</span><span class="note">A link to the first message ever sent in a channel.<span class="ex">;firstmessage #general</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="inviteinfo which server an invite leads to, how big it is, and who made the link. information"><span class="name">/inviteinfo</span><span class="note">Which server an invite leads to, how big it is, and who made the link.<span class="ex">;inviteinfo discord.gg/abc</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="emoji any custom emoji in full size. information"><span class="name">/emoji</span><span class="note">Any custom emoji in full size.<span class="ex">;emoji :sailor_moon:</span></span><span class="perm">anyone</span></div>
+          </div>
+        </div>
+        <div class="cat" id="moderation" data-bot="general">
+          <div class="cat-head"><h2>Moderation</h2><span class="by">Keep the chat in order · Sailor</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="ban give a member or a user id. the number (0 to 7) deletes their messages from that many days. you can't ban someone whose top role is at or above yours. moderation"><span class="name">/ban</span><span class="note">Give a member or a user ID. The number (0 to 7) deletes their messages from that many days. You can't ban someone whose top role is at or above yours.<span class="ex">;ban @Sam 1 spamming</span></span><span class="perm">Ban Members</span></div>
+            <div class="cmd" data-s="unban unbans someone by their user id. moderation"><span class="name">/unban</span><span class="note">Unbans someone by their user ID.<span class="ex">;unban 123456789012345678</span></span><span class="perm">Ban Members</span></div>
+            <div class="cmd" data-s="kick removes a member. they can rejoin with an invite. moderation"><span class="name">/kick</span><span class="note">Removes a member. They can rejoin with an invite.<span class="ex">;kick @Sam being rude</span></span><span class="perm">Kick Members</span></div>
+            <div class="cmd" data-s="timeout stops them talking for 10m, 2h, 1d… up to 28 days. moderation"><span class="name">/timeout</span><span class="note">Stops them talking for 10m, 2h, 1d… up to 28 days.<span class="ex">;timeout @Sam 1h calm down</span></span><span class="perm">Timeout Members</span></div>
+            <div class="cmd" data-s="untimeout ends a timeout early. moderation"><span class="name">/untimeout</span><span class="note">Ends a timeout early.<span class="ex">;untimeout @Sam</span></span><span class="perm">Timeout Members</span></div>
+            <div class="cmd" data-s="purge deletes up to 500 recent messages here, or only one member's. discord can't bulk delete messages older than 14 days. moderation"><span class="name">/purge</span><span class="note">Deletes up to 500 recent messages here, or only one member's. Discord can't bulk delete messages older than 14 days.<span class="ex">;purge 50 @Sam</span></span><span class="perm">Manage Messages</span></div>
+            <div class="cmd" data-s="slowmode how long people wait between messages here, or `off`. moderation"><span class="name">/slowmode</span><span class="note">How long people wait between messages here, or <code>off</code>.<span class="ex">;slowmode 10s</span></span><span class="perm">Manage Channels</span></div>
+            <div class="cmd" data-s="lock stops everyone talking in this channel. `{p}unlock` undoes it. moderation"><span class="name">/lock</span><span class="note">Stops everyone talking in this channel. <code>;unlock</code> undoes it.<span class="ex">;lock raid in progress</span></span><span class="perm">Manage Channels</span></div>
+            <div class="cmd" data-s="unlock lets everyone talk in this channel again. moderation"><span class="name">/unlock</span><span class="note">Lets everyone talk in this channel again.<span class="ex">;unlock</span></span><span class="perm">Manage Channels</span></div>
+            <div class="cmd" data-s="role add gives a role. the role must be below yours and below sailor's. moderation"><span class="name">/role add</span><span class="note">Gives a role. The role must be below yours and below Sailor's.<span class="ex">;role @Sam Member</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="role remove takes a role away. moderation"><span class="name">/role remove</span><span class="note">Takes a role away.<span class="ex">;role remove @Sam Member</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="nick changes a nickname. leave the name out to reset it. moderation"><span class="name">/nick</span><span class="note">Changes a nickname. Leave the name out to reset it.<span class="ex">;nick @Sam Samuel</span></span><span class="perm">Manage Nicknames</span></div>
+            <div class="cmd" data-s="warn saves a warning. they're counted in `{p}warnings`. moderation"><span class="name">/warn</span><span class="note">Saves a warning. They're counted in <code>;warnings</code>.<span class="ex">;warn @Sam no spam please</span></span><span class="perm">Timeout Members</span></div>
+            <div class="cmd" data-s="warnings a member's warnings, newest first. moderation"><span class="name">/warnings</span><span class="note">A member's warnings, newest first.<span class="ex">;warnings @Sam</span></span><span class="perm">Timeout Members</span></div>
+            <div class="cmd" data-s="clearwarns deletes all of a member's warnings. moderation"><span class="name">/clearwarns</span><span class="note">Deletes all of a member's warnings.<span class="ex">;clearwarns @Sam</span></span><span class="perm">Timeout Members</span></div>
+          </div>
+        </div>
+        <div class="cat" id="utility" data-bot="general">
+          <div class="cat-head"><h2>Utility</h2><span class="by">Small everyday helpers · Sailor</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="afk tells anyone who mentions you that you're away. it ends when you next talk. utility"><span class="name">/afk</span><span class="note">Tells anyone who mentions you that you're away. It ends when you next talk.<span class="ex">;afk back in 20</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="poll 2 to 10 answers, open 1 to 168 hours. with the prefix, put the question and the answers in quotes. utility"><span class="name">/poll</span><span class="note">2 to 10 answers, open 1 to 168 hours. With the prefix, put the question and the answers in quotes.<span class="ex">;poll "Pizza or tacos?" "pizza | tacos" 12</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="remind me a reminder in this channel, like 10m, 2h, 1d or 1h30m from now. utility"><span class="name">/remind me</span><span class="note">A reminder in this channel, like 10m, 2h, 1d or 1h30m from now.<span class="ex">;remind 1h30m check the oven</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="remind list your reminders, with their numbers. utility"><span class="name">/remind list</span><span class="note">Your reminders, with their numbers.<span class="ex">;remind list</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="remind cancel cancels one of your reminders. utility"><span class="name">/remind cancel</span><span class="note">Cancels one of your reminders.<span class="ex">;remind cancel 3</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="steal copies a custom emoji from another server into this one. utility"><span class="name">/steal</span><span class="note">Copies a custom emoji from another server into this one.<span class="ex">;steal :blob: blobby</span></span><span class="perm">Manage Expressions</span></div>
+          </div>
+        </div>
+        <div class="cat" id="community" data-bot="general">
+          <div class="cat-head"><h2>Community</h2><span class="by">Role buttons, a starboard and automatic replies · Sailor</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="buttonroles list your button role panels, with links. community"><span class="name">/buttonroles list</span><span class="note">Your button role panels, with links.<span class="ex">;buttonroles</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="buttonroles create posts a new panel. add `|` and a description after the title if you like. community"><span class="name">/buttonroles create</span><span class="note">Posts a new panel. Add <code>|</code> and a description after the title if you like.<span class="ex">;buttonroles create #roles Pick a colour | Click to get one</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="buttonroles add adds a role button to a panel (its message link or id). an emoji and a label are optional. up to 25 roles a panel. community"><span class="name">/buttonroles add</span><span class="note">Adds a role button to a panel (its message link or ID). An emoji and a label are optional. Up to 25 roles a panel.<span class="ex">;buttonroles add 123456789012345678 @Red 🔴 Red team</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="buttonroles remove takes a role button off a panel. community"><span class="name">/buttonroles remove</span><span class="note">Takes a role button off a panel.<span class="ex">;buttonroles remove 123456789012345678 @Red</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="buttonroles mode `toggle` (click again to remove), `unique` (one role from the panel at a time) or `verify` (add only). community"><span class="name">/buttonroles mode</span><span class="note"><code>toggle</code> (click again to remove), <code>unique</code> (one role from the panel at a time) or <code>verify</code> (add only).<span class="ex">;buttonroles mode 123456789012345678 unique</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="buttonroles delete deletes a panel and its message. community"><span class="name">/buttonroles delete</span><span class="note">Deletes a panel and its message.<span class="ex">;buttonroles delete 123456789012345678</span></span><span class="perm">Manage Roles</span></div>
+            <div class="cmd" data-s="starboard show the starboard settings. community"><span class="name">/starboard show</span><span class="note">The starboard settings.<span class="ex">;starboard</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="starboard set messages that get enough of the emoji are shown in the starboard channel, with a link back. sailor keeps only ids, never the text. community"><span class="name">/starboard set</span><span class="note">Messages that get enough of the emoji are shown in the starboard channel, with a link back. Sailor keeps only ids, never the text.<span class="ex">;starboard set #starboard 3 ⭐</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="starboard off turns the starboard off. posts already on it stay. community"><span class="name">/starboard off</span><span class="note">Turns the starboard off. Posts already on it stay.<span class="ex">;starboard off</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="autoresponder list this server's auto-responders. community"><span class="name">/autoresponder list</span><span class="note">This server's auto-responders.<span class="ex">;ar</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="autoresponder add the trigger, then `|`, then the reply. put `exact` or `starts` first to change how it matches; by default it matches whole words. `{user}`, `{name}`, `{server}` and `{channel}` work in the reply. each one answers at most every 10 seconds per channel. community"><span class="name">/autoresponder add</span><span class="note">The trigger, then <code>|</code>, then the reply. Put <code>exact</code> or <code>starts</code> first to change how it matches; by default it matches whole words. <code>{user}</code>, <code>{name}</code>, <code>{server}</code> and <code>{channel}</code> work in the reply. Each one answers at most every 10 seconds per channel.<span class="ex">;ar add hello | Hi {user}, welcome!</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="autoresponder remove deletes an auto-responder. community"><span class="name">/autoresponder remove</span><span class="note">Deletes an auto-responder.<span class="ex">;ar remove hello</span></span><span class="perm">Manage Server</span></div>
+          </div>
+        </div>
+        <div class="cat" id="servertools" data-bot="general">
+          <div class="cat-head"><h2>Server tools</h2><span class="by">Logs, sticky notes and posts · Sailor</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="logs show where server logs go. server tools"><span class="name">/logs show</span><span class="note">Where server logs go.<span class="ex">;logs</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="logs set joins and leaves, bans, kicks, timeouts, role and nickname changes, channels, roles and purges, each with who did it. never what people write. give sailor **view audit log** so it can say who. server tools"><span class="name">/logs set</span><span class="note">Joins and leaves, bans, kicks, timeouts, role and nickname changes, channels, roles and purges, each with who did it. Never what people write. Give Sailor <b>View Audit Log</b> so it can say who.<span class="ex">;logs set #mod-logs</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="logs off stops the logs. server tools"><span class="name">/logs off</span><span class="note">Stops the logs.<span class="ex">;logs off</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="sticky set a note that stays at the bottom of this channel. it moves down when the chat goes quiet, so it never floods. server tools"><span class="name">/sticky set</span><span class="note">A note that stays at the bottom of this channel. It moves down when the chat goes quiet, so it never floods.<span class="ex">;sticky Please read #rules before posting</span></span><span class="perm">Manage Messages</span></div>
+            <div class="cmd" data-s="sticky off removes this channel's sticky note. server tools"><span class="name">/sticky off</span><span class="note">Removes this channel's sticky note.<span class="ex">;sticky off</span></span><span class="perm">Manage Messages</span></div>
+            <div class="cmd" data-s="sticky list every sticky note in the server. server tools"><span class="name">/sticky list</span><span class="note">Every sticky note in the server.<span class="ex">;sticky list</span></span><span class="perm">Manage Messages</span></div>
+            <div class="cmd" data-s="embed a short form (title, text, colour, image, link button), a private preview, then send. great for rules and announcements. server tools"><span class="name">/embed</span><span class="note">A short form (title, text, colour, image, link button), a private preview, then Send. Great for rules and announcements.<span class="ex">;embed #announcements</span></span><span class="perm">Manage Messages</span></div>
+          </div>
+        </div>
+        <div class="cat" id="giveaways" data-bot="general">
+          <div class="cat-head"><h2>Giveaways</h2><span class="by">Giveaways with entry requirements and booster bonus · Sailor</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="giveaway start put the prize first, then `name: value` for each option. options: **duration** (30m, 2h, 1d…), **winners**, **channel**, and requirements: **role**, **messages**, **invites**, **account_age** and **server_age** (days). **booster_bonus: 2** gives boosters 3 tickets instead of 1. giveaways"><span class="name">/giveaway start</span><span class="note">Put the prize first, then <code>name: value</code> for each option. Options: <b>duration</b> (30m, 2h, 1d…), <b>winners</b>, <b>channel</b>, and requirements: <b>role</b>, <b>messages</b>, <b>invites</b>, <b>account_age</b> and <b>server_age</b> (days). <b>booster_bonus: 2</b> gives boosters 3 tickets instead of 1.<span class="ex">;gw Nitro Classic duration: 2d winners: 2</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="giveaway edit changes a running giveaway's prize, end time, winners or requirements. use its number from `{p}gw list` or its message link. giveaways"><span class="name">/giveaway edit</span><span class="note">Changes a running giveaway's prize, end time, winners or requirements. Use its number from <code>;gw list</code> or its message link.<span class="ex">;gw edit 12 winners: 3 ends_in: 1d</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="giveaway end ends it now and picks the winners. giveaways"><span class="name">/giveaway end</span><span class="note">Ends it now and picks the winners.<span class="ex">;gw end 12</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="giveaway reroll picks new winners for an ended giveaway, for up to 30 days. giveaways"><span class="name">/giveaway reroll</span><span class="note">Picks new winners for an ended giveaway, for up to 30 days.<span class="ex">;gw reroll 12</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="giveaway cancel cancels it without picking anyone. giveaways"><span class="name">/giveaway cancel</span><span class="note">Cancels it without picking anyone.<span class="ex">;gw cancel 12</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="giveaway list giveaways running in this server, with their numbers. giveaways"><span class="name">/giveaway list</span><span class="note">Giveaways running in this server, with their numbers.<span class="ex">;gw list</span></span><span class="perm">anyone</span></div>
+          </div>
+        </div>
+        <div class="cat" id="welcome" data-bot="general">
+          <div class="cat-head"><h2>Welcome</h2><span class="by">Greet new members with your own message · Sailor</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="welcome show your current welcome settings. welcome"><span class="name">/welcome show</span><span class="note">Your current welcome settings.<span class="ex">;welcome</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="welcome set pick a channel, then an optional image link and your text. `{user}` pings them, `{name}` is their name, `{server}` the server and `{count}` the member count. welcome"><span class="name">/welcome set</span><span class="note">Pick a channel, then an optional image link and your text. <code>{user}</code> pings them, <code>{name}</code> is their name, <code>{server}</code> the server and <code>{count}</code> the member count.<span class="ex">;welcome set #welcome Welcome {user} to {server}!</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="welcome test sends a sample welcome for you. welcome"><span class="name">/welcome test</span><span class="note">Sends a sample welcome for you.<span class="ex">;welcome test</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="welcome off turns welcome messages off. welcome"><span class="name">/welcome off</span><span class="note">Turns welcome messages off.<span class="ex">;welcome off</span></span><span class="perm">Manage Server</span></div>
+          </div>
+        </div>
+        <div class="cat" id="partners" data-bot="merchant">
+          <div class="cat-head"><h2>Partners</h2><span class="by">Trade ads with servers like yours, automatically · Sailor Merchant</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="partner panel opens your partner settings. until you've joined, it walks you through setup in four steps: pick a channel, tell sailor merchant about your server, write your ad, and join. after that it shows every setting at once. partners"><span class="name">/partner panel</span><span class="note">Opens your partner settings. Until you've joined, it walks you through setup in four steps: pick a channel, tell Sailor Merchant about your server, write your ad, and join. After that it shows every setting at once.<span class="ex">;partner</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="partner guide how the partner network works, one step per page. partners"><span class="name">/partner guide</span><span class="note">How the partner network works, one step per page.<span class="ex">;partner guide</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="partner stats a graph of how often your ad was posted, how many servers it reached and how many people joined from it. partners"><span class="name">/partner stats</span><span class="note">A graph of how often your ad was posted, how many servers it reached and how many people joined from it.<span class="ex">;partner stats</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="partner top this week's ranking: the ten servers whose ads reached the most other servers. partners"><span class="name">/partner top</span><span class="note">This week's ranking: the ten servers whose ads reached the most other servers.<span class="ex">;partner top</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="partner link the invite link sailor merchant made for your ads. add `true` to make a fresh one. partners"><span class="name">/partner link</span><span class="note">The invite link Sailor Merchant made for your ads. Add <code>true</code> to make a fresh one.<span class="ex">;partner link</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="partner bump doubles your ad's chances of being picked for 6 hours. free, once every 12 hours. partners"><span class="name">/partner bump</span><span class="note">Doubles your ad's chances of being picked for 6 hours. Free, once every 12 hours.<span class="ex">;partner bump</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="partner block give a server id or an invite link. you'll never see each other's ads again. partners"><span class="name">/partner block</span><span class="note">Give a server ID or an invite link. You'll never see each other's ads again.<span class="ex">;partner block 123456789012345678</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="partner unblock allows a blocked server again. partners"><span class="name">/partner unblock</span><span class="note">Allows a blocked server again.<span class="ex">;partner unblock 123456789012345678</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="partner leave leaves the network and deletes your ad. partners"><span class="name">/partner leave</span><span class="note">Leaves the network and deletes your ad.<span class="ex">;partner leave</span></span><span class="perm">Manage Server</span></div>
+          </div>
+        </div>
+        <div class="cat" id="invites" data-bot="merchant">
+          <div class="cat-head"><h2>Invites & Activity</h2><span class="by">Who brings people in, and who keeps chat alive · Sailor Merchant</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="invites the invite leaderboard. add a member to see just them. invites &amp; activity"><span class="name">/invites</span><span class="note">The invite leaderboard. Add a member to see just them.<span class="ex">;invites @Sam</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="activity show messages over the last 1, 7 or 30 days: top chatters and a graph, or one member. sailor merchant only counts messages, it never reads them. invites &amp; activity"><span class="name">/activity show</span><span class="note">Messages over the last 1, 7 or 30 days: top chatters and a graph, or one member. Sailor Merchant only counts messages, it never reads them.<span class="ex">;activity @Sam 30</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="activity tracking turns message counting off (and deletes the counts), or back on. invites &amp; activity"><span class="name">/activity tracking</span><span class="note">Turns message counting off (and deletes the counts), or back on.<span class="ex">;activity tracking off</span></span><span class="perm">Manage Server</span></div>
+          </div>
+        </div>
+        <div class="cat" id="settings" data-bot="family">
+          <div class="cat-head"><h2>Settings</h2><span class="by">How the Sailor bots work in your server · every Sailor bot</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="prefix show the prefix this server uses. every sailor bot here uses the same one. settings"><span class="name">/prefix show</span><span class="note">The prefix this server uses. Every Sailor bot here uses the same one.<span class="ex">;prefix</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="prefix set 1 to 5 characters, no spaces. changes it for every sailor bot in this server, and only here. slash commands always work. settings"><span class="name">/prefix set</span><span class="note">1 to 5 characters, no spaces. Changes it for every Sailor bot in this server, and only here. Slash commands always work.<span class="ex">;prefix set s?</span></span><span class="perm">Manage Server</span></div>
+            <div class="cmd" data-s="prefix reset back to the default `;`. settings"><span class="name">/prefix reset</span><span class="note">Back to the default <code>;</code>.<span class="ex">;prefix reset</span></span><span class="perm">Manage Server</span></div>
+          </div>
+        </div>
+        <div class="cat" id="sailor" data-bot="family">
+          <div class="cat-head"><h2>About</h2><span class="by">The Sailor bots · every Sailor bot</span></div>
+          <div class="cmd-list">
+            <div class="cmd" data-s="help this menu. add a command or a category to jump straight to it. about"><span class="name">/help</span><span class="note">This menu. Add a command or a category to jump straight to it.<span class="ex">;help partner stats</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="sailor the sailor family: what each bot does, which are here, and how to add the others. `{p}about` works too. about"><span class="name">/sailor</span><span class="note">The Sailor family: what each bot does, which are here, and how to add the others. <code>;about</code> works too.<span class="ex">;sailor</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="ping how fast each sailor bot answers, plus servers, uptime and memory. about"><span class="name">/ping</span><span class="note">How fast each Sailor bot answers, plus servers, uptime and memory.<span class="ex">;ping</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="invite add any sailor bot to your own server. about"><span class="name">/invite</span><span class="note">Add any Sailor bot to your own server.<span class="ex">;invite</span></span><span class="perm">anyone</span></div>
+            <div class="cmd" data-s="privacy what the sailor bots store, and how to delete it. about"><span class="name">/privacy</span><span class="note">What the Sailor bots store, and how to delete it.<span class="ex">;privacy</span></span><span class="perm">anyone</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site">
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
-          <a class="brand" href="index.html"><img src="assets/img/seal-96.webp" width="56" height="56" alt=""> <span>Sailor <em>Leagues</em></span></a>
-          <p>A league of Discord bots, each with one job, for growing and running a community.</p>
+          <a class="brand" href="index.html"><img src="assets/img/sailor-pfp-128.webp" width="36" height="36" alt=""> <span>Sailor</span></a>
+          <p>A small family of calm Discord bots. One prefix, one help, never two replies. Smooth sailing. ☾</p>
         </div>
         <div><h4>Bots</h4><ul>
           <li><a href="sailor.html">Sailor</a></li>
-          <li><a href="roadmap.html#general">Sailor General</a><span class="soon">soon</span></li>
-          <li><a href="roadmap.html#security">Sailor Security</a><span class="soon">soon</span></li>
-          <li><a href="roadmap.html#socials">Sailor Socials</a><span class="soon">soon</span></li>
-          <li><a href="roadmap.html#radio">Sailor Radio</a><span class="soon">soon</span></li>
+          <li><a href="merchant.html">Sailor Merchant</a></li>
+          <li><a href="roadmap.html#security">Sailor Security</a><span class="soon">later</span></li>
+          <li><a href="roadmap.html#music">Sailor Music</a><span class="soon">later</span></li>
         </ul></div>
-        <div><h4>Resources</h4><ul>
-          <li><a href="docs.html">Docs</a></li>
+        <div><h4>Learn</h4><ul>
           <li><a href="commands.html">Commands</a></li>
+          <li><a href="docs.html">Merchant docs</a></li>
           <li><a href="roadmap.html">Roadmap</a></li>
           <li><a href="https://discord.gg/6nhC9VEpPJ">Support server</a></li>
         </ul></div>
@@ -159,8 +217,7 @@
           <li><a href="terms.html">Terms</a></li>
         </ul></div>
       </div>
-      <div class="foot-base"><span>© <span id="year">2026</span> Sailor Leagues</span><span>Not affiliated with Discord.</span></div>
-      <p class="credits">Art: Sailor's avatar and banner (the banner is based on Vincent van Gogh's <i>The Starry Night</i>, public domain). Moon engraving: public domain (CC0) via <a href="https://www.rawpixel.com/image/6510485/psd-sticker-vintage-public-domain">rawpixel</a>.</p>
+      <div class="foot-base"><span>© <span id="year">2026</span> Sailor</span><span>Not affiliated with Discord.</span></div>
     </div>
   </footer>
   <script src="assets/js/main.js"></script>
