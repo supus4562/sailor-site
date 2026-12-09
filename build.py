@@ -333,7 +333,7 @@ def head(title, desc, path=""):
   <meta property="og:url" content="{URL}/{path}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/sailor-pfp-128.webp">
+  <link rel="apple-touch-icon" href="assets/img/mark.svg">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>"""
@@ -351,12 +351,12 @@ def header(current=""):
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="nav">
-      <a class="brand" href="index.html" aria-label="Sailor home"><img src="assets/img/sailor-pfp-128.webp" width="30" height="30" alt=""> <span>Sailor</span></a>
+      <a class="brand" href="index.html" aria-label="The Sailor bots, home"><img src="assets/img/mark.svg" width="30" height="30" alt=""> <span>Sailor <span class="muted" style="font-weight:500">bots</span></span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <nav aria-label="Main">
         <ul id="nav-list">
 {items}
-          <li><a class="btn btn-primary btn-sm" href="{ADD_SAILOR}">Add Sailor</a></li>
+          <li><a class="btn btn-primary btn-sm" href="index.html#family">Add a bot</a></li>
         </ul>
       </nav>
     </div>
@@ -372,7 +372,7 @@ def footer():
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
-          <a class="brand" href="index.html"><img src="assets/img/sailor-pfp-128.webp" width="36" height="36" alt=""> <span>Sailor</span></a>
+          <a class="brand" href="index.html"><img src="assets/img/mark.svg" width="36" height="36" alt=""> <span>Sailor <span class="muted" style="font-weight:500">bots</span></span></a>
           <p>A small family of calm Discord bots. One prefix, one help, never two replies. Smooth sailing. ☾</p>
         </div>
         <div><h4>Bots</h4><ul>
@@ -389,7 +389,7 @@ def footer():
           <li><a href="terms.html">Terms</a></li>
         </ul></div>
       </div>
-      <div class="foot-base"><span>© <span id="year">2026</span> Sailor</span><span>Not affiliated with Discord.</span></div>
+      <div class="foot-base"><span>© <span id="year">2026</span> the Sailor bots</span><span>Not affiliated with Discord.</span></div>
     </div>
   </footer>
   <script src="assets/js/main.js"></script>
@@ -464,16 +464,30 @@ FAMILY_MOCK = '<div class="dc" aria-label="Two Sailor bots in one server, and on
     '<div class="typing" style="margin:12px 0 0 50px">Sailor Merchant stays quiet ✓</div></div>'
 
 
-def tile(stage, title, text, cls=""):
-    return f"""<article class="card tile {cls} reveal"><div class="stage">{stage}</div><div class="words"><h3>{title}</h3><p>{text}</p></div></article>"""
+HERO_STACK = '<div class="stack">' + HERO_MOCK.replace('class="dc float"', 'class="dc float"') + \
+    '<div class="dc float late" aria-label="Example: a partner ad from Sailor Merchant">' + msg("Sailor Merchant", """
+  <div class="dc-card"><div class="sub">partner ad · ~320 members</div><h4 style="margin-top:4px">Moon Club · cozy nights</h4>
+  <div class="btns"><span class="b green">Join</span><span class="b">Report</span></div></div>""", bot=True, av="merchant", time="21:06") + "</div></div>"
+
+AD_TILE = '<div class="dc bare">' + msg("Sailor Merchant", """<div class="dc-card"><div class="sub">partner ad · ~320 members</div>
+  <h4 style="margin-top:4px">Moon Club · cozy nights, big movie energy</h4><div>Late-night voice chats, movie nights and zero drama.</div>
+  <div class="btns"><span class="b green">Join</span><span class="b">Report</span></div></div>""", bot=True, av="merchant", time="21:04") + "</div>"
+
+T_INV = '<div class="dc bare">' + msg("Sailor Merchant", """<div class="dc-card moon"><h4>invite leaderboard</h4>
+  <div>1. <span class="mention">@Sam</span> · 48 joins</div><div>2. <span class="mention">@Mia</span> · 31 joins</div><div>3. vanity link · 27 joins</div>
+  <div class="sub" style="margin-top:6px">this week · 106 new members</div></div>""", bot=True, av="merchant", time="20:30") + "</div>"
+
+
+def tile(stage, title, text, cls="", bot="Sailor"):
+    return f"""<article class="card tile {cls} reveal"><div class="stage">{stage}</div><div class="words"><span class="tag" style="margin-bottom:6px">{bot}</span><h3>{title}</h3><p>{text}</p></div></article>"""
 
 
 FINAL = f"""<section class="final">
       <div class="wrap">
         <div class="card reveal">
-          <h2>Ready when you are. <em>Smooth sailing.</em></h2>
-          <p>Add Sailor, type <code>;help</code>, and you're set. Add Merchant too if you want your server to grow.</p>
-          <div class="cta"><a class="btn btn-primary" href="{ADD_SAILOR}">Add Sailor to Discord</a><a class="btn btn-ghost" href="{SUPPORT}">Join the support server</a></div>
+          <h2>Pick your crew. <em>Smooth sailing.</em></h2>
+          <p>Add the bots your server needs, type <code>;help</code>, and you're set.</p>
+          <div class="cta"><a class="btn btn-primary" href="{ADD_SAILOR}">Add Sailor · everyday</a><a class="btn btn-primary" href="{ADD_MERCHANT}">Add Sailor Merchant · growth</a><a class="btn btn-ghost" href="{SUPPORT}">Support server</a></div>
         </div>
       </div>
     </section>"""
@@ -498,6 +512,8 @@ def bot_card(slug, name, job, live, page, add, line, points):
 def home():
     cards = "\n".join(bot_card(*b) for b in BOTS)
     tiles = "\n".join([
+        tile(AD_TILE, "Partner ads that match", "Trade ads with servers like yours, by size, topic and language. Fair-play rules keep everyone honest. <code>/partner panel</code>", "wide", "Sailor Merchant"),
+        tile(T_INV, "Who brings people in", "An invite leaderboard, including your vanity link, and chat activity graphs. <code>;invites</code>", "wide", "Sailor Merchant"),
         tile(T_LOGS, "Logs that say who", "Joins, leaves, bans, timeouts and role changes, each with the moderator and the reason. Never what people write. <code>;logs set</code>", "wide"),
         tile(T_POST, "Posts without the fuss", "A short form, a private preview, then Send. Rules, announcements, events. <code>;embed</code>", "wide"),
         tile(T_AR, "Replies on their own", "Answer the same question once, forever. Whole-word matching, so “hi” never fires on “this”. <code>;ar add</code>"),
@@ -506,42 +522,44 @@ def home():
         tile(T_MOD, "Moderation that explains", "Ban, kick, timeout, purge, lock, warnings. Clear errors that say what's missing. <code>;help moderation</code>", "wide"),
         tile('<div class="chips"><span class="chip">sticky notes</span><span class="chip">welcome cards</span><span class="chip">polls</span><span class="chip">reminders</span><span class="chip">AFK</span><span class="chip">server info</span><span class="chip">user info</span><span class="chip">avatars and banners</span><span class="chip">emoji steal</span><span class="chip">slowmode</span><span class="chip">first message</span><span class="chip">invite lookup</span></div>',
              "And the small things", "Everything a server reaches for every day, each with an example in <code>;help</code>. <a href=\"commands.html\">Every command</a>", "wide"),
+        tile('<div class="chips"><span class="chip">anti-nuke that restores</span><span class="chip">paused invites in raids</span><span class="chip">scam links</span><span class="chip">hacked accounts</span><span class="chip">24/7 radio</span><span class="chip">SoundCloud</span><span class="chip">queue and loop</span></div>',
+             "Coming later", "Sailor Security and Sailor Music. <a href=\"roadmap.html\">See the plan</a>", "full", "On the way"),
     ])
-    return head("Sailor · calm Discord bots. Smooth sailing.",
+    return head("The Sailor bots · a family of calm Discord bots",
                 "Sailor is a family of calm Discord bots: moderation, button roles, logs, giveaways and a fair partner network. One prefix, one help, never two replies.") + header("home") + f"""
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow"><span class="dot"></span>Sailor and Sailor Merchant are live</span>
-          <h1>Your server, <em>smooth sailing.</em></h1>
-          <p class="lead">Sailor is the calm one. It keeps your server tidy, hands out roles, logs what matters and runs your giveaways, then stays out of the way. No spam, no pings, no clutter.</p>
+          <span class="eyebrow"><span class="dot"></span>A family of Discord bots · 2 live, 2 on the way</span>
+          <h1>Calm bots, <em>one job each.</em></h1>
+          <p class="lead">The Sailor bots each do one thing well: everyday tools, growing your server, protection, music. Add only the ones you need. They share one prefix and one help, and never answer twice.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="{ADD_SAILOR}">Add Sailor to Discord</a>
-            <a class="btn btn-ghost" href="#family">Meet the family</a>
+            <a class="btn btn-primary" href="#family">Choose your bots</a>
+            <a class="btn btn-ghost" href="commands.html">Every command</a>
           </div>
           <ul class="promises"><li>Free, nothing paywalled</li><li>Never asks for Administrator</li><li>Never DMs your members</li></ul>
         </div>
-        <div class="hero-art">{HERO_MOCK}</div>
+        <div class="hero-art">{HERO_STACK}</div>
       </div>
     </section>
 
-    <section id="features" style="padding-top:40px">
+    <section id="family" style="padding-top:40px">
       <div class="wrap">
-        <div class="section-head reveal"><span class="tag">What Sailor does</span><h2>Fewer commands. <em>Each one finished.</em></h2>
-          <p>Every feature does one job well, answers in one tidy message, and keeps personal replies visible only to you.</p></div>
-        <div class="bento">
-{tiles}
+        <div class="section-head reveal"><span class="tag">The family</span><h2>Four bots, <em>one crew.</em></h2>
+          <p>Each Sailor bot has one job and only the permissions that job needs. None of them is the main one: pick the jobs your server needs.</p></div>
+        <div class="family">
+{cards}
         </div>
       </div>
     </section>
 
-    <section id="family">
+    <section id="features">
       <div class="wrap">
-        <div class="section-head reveal"><span class="tag">The family</span><h2>Four bots, <em>one crew.</em></h2>
-          <p>Each Sailor bot has one job and only the permissions that job needs. Add the ones your server wants.</p></div>
-        <div class="family">
-{cards}
+        <div class="section-head reveal"><span class="tag">What they do</span><h2>Fewer commands. <em>Each one finished.</em></h2>
+          <p>Every feature does one job well, answers in one tidy message, and keeps personal replies visible only to you. Each card says which bot it belongs to.</p></div>
+        <div class="bento">
+{tiles}
         </div>
       </div>
     </section>
@@ -562,25 +580,12 @@ def home():
       </div>
     </section>
 
-    <section id="merchant">
-      <div class="wrap split">
-        <div class="reveal">{AD_MOCK}</div>
-        <div class="reveal">
-          <span class="tag">Sailor Merchant</span>
-          <h2>Grow by trading ads, <em>fairly.</em></h2>
-          <p class="lead">Write one ad and pick one channel. Merchant finds servers like yours, trades ads with them, keeps your invite link working and shows you who it brought in.</p>
-          <p class="muted">Fair-play rules keep every server honest: partner channels stay public, ads stay up for their turn, and nobody can pay for reach.</p>
-          <div class="cta"><a class="btn btn-ghost" href="merchant.html">How Merchant works</a><a class="btn btn-ghost" href="{ADD_MERCHANT}">Add Sailor Merchant</a></div>
-        </div>
-      </div>
-    </section>
-
     <section id="speed">
       <div class="wrap split">
         <div class="reveal">
           <span class="tag">Speed</span>
           <h2>Quick, <em>and honest about it.</em></h2>
-          <p class="lead">Sailor's own work takes under a millisecond. Almost all the time you wait is the trip to Discord and back, so that's what we watch.</p>
+          <p class="lead">The bots' own work takes under a millisecond. Almost all the time you wait is the trip to Discord and back, so that's what we watch.</p>
           <p class="muted">Every command is timed from your message to the reply, using Discord's own clock. Each week the slowest commands, anything that failed and anything people find confusing are reviewed and fixed.</p>
         </div>
         <div class="card reveal">
@@ -589,14 +594,14 @@ def home():
             <div class="row"><span>Sailor works it out</span><span class="bar"><span style="width:2%"></span></span><span class="ms">&lt; 1 ms</span></div>
             <div class="row"><span>The reply reaches you</span><span class="bar"><span class="dim" style="width:48%"></span></span><span class="ms">network</span></div>
           </div>
-          <p class="muted" style="margin:18px 0 0;font-size:.88rem">Sailor runs next to Discord's servers in the US East, and keeps no message cache it doesn't need.</p>
+          <p class="muted" style="margin:18px 0 0;font-size:.88rem">The bots run next to Discord's servers in the US East, and keeps no message cache it doesn't need.</p>
         </div>
       </div>
     </section>
 
     <section id="never">
       <div class="wrap">
-        <div class="section-head center reveal"><span class="tag">Promises</span><h2>What Sailor <em>never</em> does.</h2></div>
+        <div class="section-head center reveal"><span class="tag">Promises</span><h2>What the Sailor bots <em>never</em> do.</h2></div>
         <div class="never reveal">
           <div><h3>Ask for Administrator</h3><p>Each bot asks only for the permissions its job needs. You can read the list before you add it.</p></div>
           <div><h3>Keep what people write</h3><p>No message logs, no snipe. Logs say who did what, never the words. Counts, not content.</p></div>
@@ -612,11 +617,11 @@ def home():
       <div class="wrap faq">
         <div class="section-head reveal"><span class="tag">Questions</span><h2>Common questions</h2></div>
         <details><summary>Is it free?</summary><p>Yes, all of it. There's no premium tier.</p></details>
-        <details><summary>Which bot should I add first?</summary><p>Sailor, for everyday moderation and tools. Add Sailor Merchant as well if you want to grow your server with partner ads and track invites.</p></details>
+        <details><summary>Which bot should I add?</summary><p>Whichever jobs your server needs. Sailor for everyday moderation and tools, Sailor Merchant to grow with partner ads and invite tracking, or both. They work alone or together.</p></details>
         <details><summary>Will two Sailor bots answer the same command?</summary><p>No. When several Sailor bots share a server, exactly one answers each shared command, and the <code>/</code> menu lists it once. If that bot goes offline, the next one takes over within a few minutes.</p></details>
         <details><summary>What's the prefix?</summary><p><code>;</code> by default. Change it with <code>;prefix set</code> and every Sailor bot in your server uses the new one. Slash commands always work, and mentioning a bot always reaches that bot.</p></details>
         <details><summary>Why does logging need View Audit Log?</summary><p>That's how Sailor can say who banned, kicked or timed someone out, and why. Without it, logs still show joins and leaves.</p></details>
-        <details><summary>Who makes Sailor?</summary><p>An independent project, not affiliated with Discord. Ideas and questions are welcome in the <a href="{SUPPORT}">support server</a>.</p></details>
+        <details><summary>Who makes the Sailor bots?</summary><p>An independent project, not affiliated with Discord. Ideas and questions are welcome in the <a href="{SUPPORT}">support server</a>.</p></details>
       </div>
     </section>
 
