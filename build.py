@@ -448,6 +448,7 @@ def head(title, desc, path=""):
   <meta property="og:url" content="{URL}/{path}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/sailor-leagues-logo-256.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>"""
@@ -465,7 +466,7 @@ def header(current=""):
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Sailor Leagues home">{icon("moon")} <span>Sailor <em>Leagues</em></span></a>
+      <a class="brand" href="index.html" aria-label="Sailor Leagues home"><img src="assets/img/seal-96.webp" width="36" height="36" alt=""> <span>Sailor <em>Leagues</em></span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <nav aria-label="Main">
         <ul id="nav-list">
@@ -486,7 +487,7 @@ def footer():
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
-          <a class="brand" href="index.html">{icon("moon")} <span>Sailor <em>Leagues</em></span></a>
+          <a class="brand" href="index.html"><img src="assets/img/seal-96.webp" width="56" height="56" alt=""> <span>Sailor <em>Leagues</em></span></a>
           <p>A league of Discord bots, each with one job, for growing and running a community.</p>
         </div>
         <div><h4>Bots</h4><ul>
@@ -653,7 +654,8 @@ AD_MOCK = """<div class="dc" aria-label="Example partner ad posted by Sailor">
 FINAL = f"""<section class="final starry">
       <div class="wrap">
         <div class="card">
-          <div><h2>Start with Sailor.</h2><p>Add it, open <code>/partner panel</code>, write your ad. Follow the support server to hear when the next bots launch.</p></div>
+          <img class="seal" src="assets/img/seal-512.webp" width="140" height="140" alt="The Sailor Leagues seal: a woman seated in a crescent moon, ringed by SAILOR LEAGUES and セーラーリーグス">
+          <div class="final-text"><h2>Start with Sailor.</h2><p>Add it, open <code>/partner panel</code>, write your ad. Follow the support server to hear when the next bots launch.</p></div>
           <div class="cta"><a class="btn btn-primary" href="{ADD}">Add Sailor to Discord</a><a class="btn btn-ghost" href="{SUPPORT}">Join the support server</a></div>
         </div>
       </div>

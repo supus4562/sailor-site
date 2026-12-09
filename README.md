@@ -14,6 +14,7 @@ privacy.html   privacy policy (edit the file; build.py only refreshes its header
 terms.html     terms of service (same)
 404.html       page not found
 assets/        css, js and images
+assets/brand/  the Sailor Leagues logo: seal (1024/512/256/96), Discord icon, lockup
 .nojekyll      tells GitHub Pages to serve the files as they are
 ```
 
